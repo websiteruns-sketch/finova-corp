@@ -498,14 +498,20 @@ export async function POST(req) {
         });
         if (created.error) return NextResponse.json({ error: created.error.message }, { status: 400 });
         const uid = created.data.user.id;
-        const patch = { name: (name || "").trim() };
-        if (avatar) patch.avatar_url = avatar;
-        await admin.from("profiles").update(patch).eq("id", uid);
+        // The handle_new_user trigger should create the profile row, but if
+        // it hasn't fired yet (or the schema wasn't applied), create it here.
+        await admin.from("profiles").upsert({
+          id: uid,
+          email: String(email).trim(),
+          name: (name || "").trim(),
+          ...(avatar ? { avatar_url: avatar } : {}),
+        }, { onConflict: "id" });
 
         const accRow = buildAccountRow(uid, { label: "USD Everyday", currency: "USD", type: "Checking", openingBalance });
         accRow.is_primary = true;
         accRow.routing = "071000013";
-        const { data: acc } = await admin.from("accounts").insert(accRow).select().single();
+        const { data: acc, error: accErr } = await admin.from("accounts").insert(accRow).select().single();
+        if (accErr || !acc) return NextResponse.json({ error: accErr?.message || "Failed to create account" }, { status: 500 });
         await admin.from("profiles").update({ active_account_id: acc.id }).eq("id", uid);
         const bal = Number(openingBalance) || 0;
         if (bal > 0) {
