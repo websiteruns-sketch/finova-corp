@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img" aria-labelledby="title desc">
+  <title id="title">Harbor Corporate Bank — white</title>
+  <desc id="desc">A monumental suspension bridge forming an H above the Harbor Corporate Bank wordmark.</desc>
+  <g fill="#FFFFFF">
+    <path d="M205 82 330 152v225H205zm590 0-125 70v225h125z"/>
+    <path opacity=".72" d="m205 82 22 14v263l-22 18zm590 0-22 14v263l22 18z"/>
+    <path d="M330 204h44v92h-44zm296 0h44v92h-44z"/>
+    <path fill-rule="evenodd" d="M156 390h688v30H156zm72-8c51-110 144-172 272-172s221 62 272 172h-31c-49-91-130-142-241-142s-192 51-241 142z"/>
+    <path opacity=".66" d="M270 348h9v44h-9zm50-60h9v104h-9zm55-43h9v147h-9zm60-25h9v172h-9zm286 128h9v44h-9zm-50-60h9v104h-9zm-55-43h9v147h-9zm-60-25h9v172h-9z"/>
+    <path d="M135 389h730l-24 26H159zM220 414h62v56h-62zm498 0h62v56h-62z"/>
+    <path d="M165 472c58-20 114-20 172 0 58 20 116 20 174 0 58-20 114-20 172 0 51 18 101 19 152 4v18c-54 18-108 17-162-2-58-20-114-20-172 0-58 20-116 20-174 0-54-19-108-19-162 0z"/>
+    <path opacity=".48" d="M236 511c38-12 76-12 114 0 38 12 76 12 114 0 38-12 76-12 114 0 38 12 76 12 114 0v16c-38 13-76 13-114 0-38-12-76-12-114 0-38 13-76 13-114 0-38-12-76-12-114 0z"/>
+    <text x="500" y="574" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-size="112" font-weight="700" letter-spacing="2">HARBOR</text>
+    <text x="500" y="624" text-anchor="middle" font-family="Avenir Next, Montserrat, Helvetica Neue, Arial, sans-serif" font-size="27" font-weight="600" letter-spacing="14">CORPORATE BANK</text>
+  </g>
+</svg>
