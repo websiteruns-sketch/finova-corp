@@ -340,6 +340,17 @@ export const Icon = {
       <path d="M15 6h5v5" />
     </svg>
   ),
+  Phone: (p) => (
+    <svg viewBox="0 0 24 24" {...base} {...p}>
+      <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 5.2 2 2 0 0 1 5.1 3h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.6a2 2 0 0 1-.5 2.1L9 10.7a16 16 0 0 0 4.3 4.3l1.3-1.3a2 2 0 0 1 2.1-.5c.8.3 1.7.5 2.6.7a2 2 0 0 1 1.7 2Z" />
+    </svg>
+  ),
+  Calendar: (p) => (
+    <svg viewBox="0 0 24 24" {...base} {...p}>
+      <rect x="3" y="4" width="18" height="17" rx="2.5" />
+      <path d="M3 9h18M8 2v4M16 2v4" />
+    </svg>
+  ),
 };
 
 export function CategoryIcon({ category, className }) {

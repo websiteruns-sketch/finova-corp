@@ -120,7 +120,7 @@ function MobileNav({ onClose }) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <Logo showText={false} className="h-10 w-auto" />
-            <span className="font-serif text-[22px] font-semibold text-fg">Finova Corp</span>
+            <span className="font-display text-[22px] font-semibold text-fg">Finova Corp</span>
           </div>
           <button onClick={onClose} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-full text-fg-soft hover:bg-surface-muted">
             <Icon.Close className="h-5 w-5" />
@@ -200,7 +200,7 @@ export function MarketingHeader() {
           <Link href="/" aria-label="Finova Corp home" className="group flex items-center gap-2.5">
             <Logo showText={false} className="h-11 w-auto" />
             <span className="leading-none">
-              <span className="block font-serif text-[26px] font-semibold tracking-[-0.01em] text-fg">Finova</span>
+              <span className="block font-display text-[26px] font-semibold tracking-[-0.01em] text-fg">Finova</span>
               <span className="mt-0.5 block text-[9.5px] font-semibold uppercase tracking-[0.28em] text-brand-700">Corp</span>
             </span>
           </Link>
@@ -243,14 +243,17 @@ export function MarketingHeader() {
 export function MarketingFooter() {
   return (
     <footer className="bg-navy-deep text-white/70">
-      <div className="h-1 bg-accent-500" />
       <div className="mx-auto max-w-6xl px-5 py-12">
-        <div className="grid gap-8 md:grid-cols-5">
-          <div className="md:col-span-2">
-            <LogoStacked mono className="h-32 w-auto" />
-            <p className="mt-4 max-w-xs text-sm leading-relaxed">
-              Finova Corp is a not-for-profit credit union bank. We are your Finova, and we are Building Strength Together.
-            </p>
+        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
+          <div>
+            <LogoStacked mono className="h-28 w-auto" />
+            <h3 className="mt-4 text-sm font-semibold text-white">Member Services</h3>
+            <ul className="mt-3 space-y-2 text-sm">
+              <li><Link href="#" className="transition hover:text-accent-400">Loan Payments</Link></li>
+              <li><Link href="#" className="transition hover:text-accent-400">Referral Service</Link></li>
+              <li><Link href="#" className="transition hover:text-accent-400">Finova Security&trade;</Link></li>
+              <li><a href="mailto:support@finovacorp.net" className="transition hover:text-accent-400">Email Us</a></li>
+            </ul>
           </div>
           {NAV.filter((g) => g.items).map((g) => (
             <div key={g.label}>
@@ -266,27 +269,26 @@ export function MarketingFooter() {
               </ul>
             </div>
           ))}
-          <div>
-            <p className="text-sm font-semibold text-white">More</p>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link href="/insurance" className="transition hover:text-accent-400">Insurance</Link>
-              </li>
-              <li>
-                <Link href="/#security" className="transition hover:text-accent-400">Security</Link>
-              </li>
-              <li>
-                <Link href="/signup" className="transition hover:text-accent-400">Open an account</Link>
-              </li>
-              <li>
-                <Link href="/login" className="transition hover:text-accent-400">Log in</Link>
-              </li>
-            </ul>
-          </div>
         </div>
-        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/10 pt-6 text-sm text-white/50 sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Finova Corp. Federally Insured by NCUA.</p>
-          <p>The Harbour Center, 42 North Church Street, George Town, Cayman Islands</p>
+
+        <div className="mt-10 border-t border-white/10 pt-6">
+          <p className="text-center text-sm text-white/50">
+            The Harbour Center, 42 North Church Street, George Town, Cayman Islands
+          </p>
+          <div className="mt-4 flex flex-wrap items-center justify-center gap-6 text-sm text-white/50">
+            <Link href="#" className="transition hover:text-white/80">Privacy Policy</Link>
+            <Link href="#" className="transition hover:text-white/80">FAQs</Link>
+            <Link href="#" className="transition hover:text-white/80">Sitemap</Link>
+          </div>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-6">
+            <span className="rounded bg-white/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-white/70">
+              NCUA Insured
+            </span>
+            <span className="text-[12px] text-white/50">Federally Insured by NCUA</span>
+          </div>
+          <p className="mt-6 text-center text-[12px] text-white/40">
+            © {new Date().getFullYear()} Finova Corp. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

@@ -1,7 +1,6 @@
 import "./globals.css";
-import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
-import { Instrument_Serif } from "next/font/google";
+import { Poppins, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import { BankProvider } from "@/lib/store";
 import { AppGate } from "@/components/AppGate";
@@ -10,11 +9,18 @@ import { ChatWidget } from "@/components/ChatWidget";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/lib/theme";
 import { LanguageProvider } from "@/lib/language";
 
-const serif = Instrument_Serif({
+const poppins = Poppins({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-poppins",
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
+  variable: "--font-playfair",
   display: "swap",
 });
 
@@ -33,7 +39,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${GeistSans.variable} ${GeistMono.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${poppins.variable} ${GeistMono.variable} ${playfair.variable}`} suppressHydrationWarning>
       <body>
         {/* Sets the dark/light class before first paint — avoids a flash.
             beforeInteractive makes Next.js hoist and run this ahead of
