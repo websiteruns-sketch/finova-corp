@@ -26,13 +26,14 @@ export async function POST() {
   if (isAdminEmail(user.email)) return NextResponse.json({ ok: true, admin: true });
 
   const admin = getAdminSupabase();
-  const { count } = await admin
+  const { count, error: countErr } = await admin
     .from("accounts")
     .select("*", { count: "exact", head: true })
     .eq("user_id", user.id);
+  if (countErr) console.error("[bootstrap] accounts count error:", countErr.message);
   if ((count || 0) > 0) return NextResponse.json({ ok: true, created: false });
 
-  const { data: acc } = await admin
+  const { data: acc, error: accErr } = await admin
     .from("accounts")
     .insert({
       user_id: user.id,
@@ -48,6 +49,10 @@ export async function POST() {
     })
     .select()
     .single();
+  if (accErr) {
+    console.error("[bootstrap] account insert error:", accErr.message);
+    return NextResponse.json({ error: accErr.message }, { status: 500 });
+  }
 
   // New self-service signups start as "pending" with their application open:
   // phases 2–3 (details, identity documents, PIN) happen in the app before

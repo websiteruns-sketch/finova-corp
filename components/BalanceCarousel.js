@@ -47,6 +47,18 @@ export function BalanceCarousel() {
     if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
   };
 
+  if (accounts.length === 0) {
+    return (
+      <div className="px-4">
+        <div className="flex flex-col items-center justify-center rounded-[28px] bg-linear-to-br from-brand-600 to-brand-800 p-8 text-center text-white shadow-hero">
+          <Icon.Wallet className="mb-3 size-10 text-white/60" />
+          <p className="text-lg font-semibold">{t("dash.noAccounts") || "Setting up your account…"}</p>
+          <p className="mt-1 text-sm text-white/60">{t("dash.noAccountsSub") || "Your balance will appear here shortly."}</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="px-4">
       {/* currency switcher */}
