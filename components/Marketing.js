@@ -210,6 +210,9 @@ export function MarketingHeader() {
               <LanguageSwitcher compact />
               <ThemeToggle />
             </div>
+            <div className="lg:hidden">
+              <LanguageSwitcher compact />
+            </div>
             <Link
               href="/login"
               className="hidden whitespace-nowrap rounded-full border border-surface-sunken px-5 py-2 text-sm font-semibold text-fg transition hover:bg-surface-muted sm:block"
@@ -218,7 +221,7 @@ export function MarketingHeader() {
             </Link>
             <Link
               href="/signup"
-              className="whitespace-nowrap rounded-full border border-transparent bg-accent-500 px-4 py-2 text-sm font-semibold text-navy transition hover:bg-accent-400 sm:px-5"
+              className="hidden whitespace-nowrap rounded-full border border-transparent bg-accent-500 px-4 py-2 text-sm font-semibold text-navy transition hover:bg-accent-400 sm:block sm:px-5"
             >
               Open account
             </Link>
