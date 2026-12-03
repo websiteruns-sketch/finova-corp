@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Clock, FileText, IdCard, ScanFace } from "lucide-react";
 import { Icon } from "@/components/icons";
@@ -53,6 +54,7 @@ const initialForm = {
 
 export default function SignupPage() {
   const { actions } = useBank();
+  const router = useRouter();
   const [f, setF] = useState(initialForm);
   const { locale: language, setLocale: setLanguage } = useLanguage();
   const [show, setShow] = useState(false);
@@ -103,6 +105,11 @@ export default function SignupPage() {
     if (!res.ok) {
       setExists(!!res.exists);
       setError(res.error || t("signup.errCreate"));
+      return;
+    }
+    // Auto-login succeeded — redirect to dashboard.
+    if (!res.needsVerification) {
+      router.push("/dashboard");
       return;
     }
     setSentTo(res.email || f.email);
