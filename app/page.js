@@ -66,28 +66,28 @@ const QUICK_LINKS = [
 
 const ARTICLES = [
   {
-    img: "/landing/towers.jpg",
+    img: "/landing/article-tax.jpg",
     alt: "tax checklist",
     category: "Starting Out",
     title: "Tax Checklist: 5 Things to Remember",
     excerpt: "Tax season is approaching — do you know what you need to claim, and what forms to submit? This checklist makes filing simple.",
   },
   {
-    img: "/people/pay-phone.jpg",
+    img: "/landing/article-checking.jpg",
     alt: "open a checking account online",
     category: "Starting Out",
     title: "How to Manage Your Checking Account",
     excerpt: "Simple strategies to keep your checking account organized and avoid unnecessary fees.",
   },
   {
-    img: "/people/friends.jpg",
+    img: "/landing/article-vacation.jpg",
     alt: "saving for a summer vacation",
     category: "Starting Out",
     title: "How to Save for Summer Vacation",
     excerpt: "Planning a getaway? Start saving now with these practical tips for building your vacation fund.",
   },
   {
-    img: "/landing/business.jpg",
+    img: "/landing/article-business.jpg",
     alt: "Rising interest rates",
     category: "Running a Business",
     title: "How Rising Rates and Inflation Impact Businesses",
@@ -139,7 +139,7 @@ function Hero() {
     <section className="relative overflow-hidden">
       <div className="relative min-h-[520px] md:min-h-[620px]">
         <img
-          src="/people/hero-woman.jpg"
+          src="/landing/hero-cafe.jpg"
           alt="A person using mobile banking"
           className="absolute inset-0 h-full w-full object-cover"
         />
@@ -311,7 +311,7 @@ function PromoFeature() {
       <div className="mx-auto grid max-w-6xl items-center gap-0 md:grid-cols-2">
         <div className="relative min-h-[300px] md:min-h-[420px]">
           <img
-            src="/people/owner-pos.jpg"
+            src="/landing/feature-promo.jpg"
             alt="$300 Cash Back Checking Bonus"
             className="absolute inset-0 h-full w-full object-cover"
           />

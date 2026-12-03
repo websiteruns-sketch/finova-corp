@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Logo, LogoStacked } from "./Brand";
+import { Logo } from "./Brand";
 import { Icon } from "./icons";
 import { ThemeToggle } from "./ThemeToggle";
 import { LanguageSwitcher } from "./LanguageSwitcher";
@@ -246,7 +246,10 @@ export function MarketingFooter() {
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <LogoStacked mono className="h-28 w-auto" />
+            <Link href="/" className="inline-block">
+              <span className="block font-display text-[32px] font-bold tracking-[-0.01em] text-white">Finova</span>
+              <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-400">Corp</span>
+            </Link>
             <h3 className="mt-4 text-sm font-semibold text-white">Member Services</h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="#" className="transition hover:text-accent-400">Loan Payments</Link></li>
