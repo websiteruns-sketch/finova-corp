@@ -6,7 +6,6 @@ import {
   BadgeCheck,
   Briefcase,
   Building2,
-  Camera,
   CircleCheck,
   FileText,
   Fingerprint,
@@ -16,7 +15,6 @@ import {
   LogOut,
   MapPin,
   Receipt,
-  ScanFace,
   ShieldCheck,
   Upload,
   UserRound,
@@ -67,7 +65,6 @@ const STEP_ICONS = {
   businessProfile: Briefcase,
   representative: Users,
   identity: IdCard,
-  selfie: ScanFace,
   proofOfAddress: Receipt,
   companyDocs: FileText,
   security: KeyRound,
@@ -382,7 +379,6 @@ function FormStep({ step, app, uid, corporate, onUpdate, onBack, onNext }) {
   return (
     <form onSubmit={submit} noValidate>
       <CardContent className="flex flex-col gap-6 py-6">
-        {step.id === "selfie" && <SelfieTips />}
         {visible.length > 0 && (
           <FieldGroup className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {visible.map((f) => (
@@ -549,19 +545,6 @@ function FormField({ f, value, error, onChange, corporate }) {
 
 /* ---------- documents ---------- */
 
-function SelfieTips() {
-  return (
-    <div className="grid gap-3 rounded-xl bg-muted/60 p-4 text-sm sm:grid-cols-3">
-      {["tip1", "tip2", "tip3"].map((k) => (
-        <div key={k} className="flex items-start gap-2">
-          <CircleCheck className="mt-0.5 size-4 shrink-0 text-primary" />
-          <span>{t(`app.selfie.${k}`)}</span>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 function formatBytes(n) {
   if (!n) return "";
   return n > 1024 * 1024 ? `${(n / 1024 / 1024).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`;
@@ -573,7 +556,7 @@ function DocUpload({ type, uid, doc, optional, error, onDocuments }) {
   const [problem, setProblem] = useState("");
   const [drag, setDrag] = useState(false);
   const spec = DOCS[type];
-  const DocIcon = type === "selfie" ? Camera : type.startsWith("id_") ? IdCard : FileText;
+  const DocIcon = type.startsWith("id_") ? IdCard : FileText;
 
   const handle = async (file) => {
     if (!file) return;
@@ -696,7 +679,7 @@ function DocUpload({ type, uid, doc, optional, error, onDocuments }) {
               </span>
               <span className="flex items-center gap-1.5 text-sm font-semibold">
                 <Upload className="size-4" />
-                {type === "selfie" ? t("app.doc.takeSelfie") : t("app.doc.choose")}
+                {t("app.doc.choose")}
               </span>
               <span className="text-xs text-muted-foreground">{t(`app.doc.${type}Hint`)}</span>
             </>

@@ -68,11 +68,14 @@ export function KycBanner() {
               ? "Support asked for a few more details. Complete them to unlock transfers, cards and loans."
               : "Add your details and ID to unlock transfers, cards and loans. Takes about 5 minutes."}
           </p>
-          <Button size="sm" asChild className="mt-3">
-            <Link href="/application">
-              {isInfoRequested ? "Update my info" : "Continue verification"}
-              <Icon.ArrowRight data-icon="inline-end" />
-            </Link>
+          <Button
+            render={<Link href="/application" />}
+            nativeButton={false}
+            size="sm"
+            className="mt-3"
+          >
+            {isInfoRequested ? "Update my info" : "Continue verification"}
+            <Icon.ArrowRight data-icon="inline-end" />
           </Button>
         </div>
       </div>
@@ -102,11 +105,9 @@ export function KycLockedNotice({ action = "transfer money" }) {
         </p>
       </div>
       {!underReview && (
-        <Button asChild>
-          <Link href="/application">
-            Continue verification
-            <Icon.ArrowRight data-icon="inline-end" />
-          </Link>
+        <Button render={<Link href="/application" />} nativeButton={false}>
+          Continue verification
+          <Icon.ArrowRight data-icon="inline-end" />
         </Button>
       )}
     </div>

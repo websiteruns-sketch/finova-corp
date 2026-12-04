@@ -66,7 +66,7 @@ export default function Dashboard() {
             <div className="mt-6 grid grid-cols-2 gap-3 px-4">
               {actions.map((a) => {
                 const I = a.icon;
-                const locked = !verified && (a.href === "/send" || a.href === "/receive");
+                const locked = !verified && a.href === "/send";
                 return (
                   <Button
                     key={a.href}
