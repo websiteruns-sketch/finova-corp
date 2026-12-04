@@ -13,7 +13,6 @@ import { LanguageProvider } from "@/lib/language";
 // exposed via the opsz axis. Loading the variable file gives us both.
 const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800"],
   variable: "--font-sans-main",
   display: "swap",
 });
