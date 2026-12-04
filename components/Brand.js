@@ -1,42 +1,61 @@
-// Finova Corp logo — a 3D navy/gold F monogram paired with the wordmark.
+// Finova Corp logo — stylised navy/gold F monogram, rendered inline so it
+// scales crisply and has no baked-in background.
 //
 //   <Logo />                 horizontal — F mark + "Finova Corp"
 //   <Logo showText={false} /> the F mark alone
 //   <LogoStacked />          F mark above "Finova Corp"
 //
-// `mono` swaps to a white wordmark for dark panels; the F mark is a photo,
-// so it keeps its own colours on both themes.
-
-const MARK_SRC = "/brand/finova-f-mark.jpg";
+// `mono` swaps text to white for dark panels.
 
 function colors(mono) {
   return {
     main: mono ? "text-white" : "text-brand-800",
-    sub: mono ? "text-white/80" : "text-accent-600",
+    sub: mono ? "text-accent-400" : "text-accent-600",
   };
 }
 
+// 3D F mark — navy body with gold bevels on the top, middle arm and bottom.
 export function LogoMark({ className = "h-9 w-9" }) {
   return (
-    <img
-      src={MARK_SRC}
-      alt="Finova"
-      className={`shrink-0 object-contain ${className}`}
-    />
+    <svg
+      viewBox="0 0 64 64"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-label="Finova"
+      role="img"
+      className={`shrink-0 ${className}`}
+    >
+      {/* vertical trunk */}
+      <path d="M16 6 h20 l-4 6 h-10 v40 l-6 6 z" fill="#1e2a4a" />
+      {/* top bar face */}
+      <path d="M22 12 h26 l-4 6 h-22 z" fill="#1e2a4a" />
+      {/* top bevel */}
+      <path d="M22 12 l-6 -6 h26 l-4 6 z" fill="#c69b4a" />
+      <path d="M48 12 l-4 6 l4 -6 z" fill="#8f6a2a" />
+      {/* middle arm face */}
+      <path d="M22 26 h18 l-4 6 h-14 z" fill="#1e2a4a" />
+      {/* middle bevel */}
+      <path d="M22 26 l-6 -6 h20 l-2 6 z" fill="#c69b4a" />
+      <path d="M40 26 l-4 6 l4 -6 z" fill="#8f6a2a" />
+      {/* bottom gold angle (foot of F) */}
+      <path d="M16 46 l6 -6 l-4 6 z" fill="#c69b4a" />
+      <path d="M16 52 l6 -6 l-6 6 z" fill="#8f6a2a" />
+      {/* subtle inner highlight on the trunk */}
+      <path d="M17 7 l2 1 v38 l-2 2 z" fill="#2a3a66" opacity="0.6" />
+    </svg>
   );
 }
 
 export function Logo({ className = "", showText = true, mono = false }) {
-  if (!showText) return <LogoMark className={`h-8 w-8 ${className}`} />;
+  if (!showText) return <LogoMark className={`h-9 w-9 ${className}`} />;
   const c = colors(mono);
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 ${className}`}>
       <LogoMark className="h-9 w-9" />
-      <span className="inline-flex items-baseline gap-1.5">
-        <span className={`font-display text-[22px] font-bold leading-none tracking-[-0.02em] ${c.main}`}>
+      <span className="inline-flex flex-col leading-none">
+        <span className={`font-display text-[20px] font-bold tracking-[-0.02em] ${c.main}`}>
           Finova
         </span>
-        <span className={`text-[10px] font-semibold uppercase tracking-[0.28em] leading-none ${c.sub}`}>
+        <span className={`mt-0.5 text-[9px] font-semibold uppercase tracking-[0.28em] ${c.sub}`}>
           Corp
         </span>
       </span>
@@ -48,12 +67,12 @@ export function LogoStacked({ className = "", mono = false }) {
   const c = colors(mono);
   return (
     <span className={`inline-flex flex-col items-center gap-3 ${className}`}>
-      <LogoMark className="h-16 w-16" />
-      <span className="inline-flex flex-col items-center">
-        <span className={`font-display text-[32px] font-bold leading-none tracking-[-0.02em] ${c.main}`}>
+      <LogoMark className="h-14 w-14" />
+      <span className="inline-flex flex-col items-center leading-none">
+        <span className={`font-display text-[28px] font-bold tracking-[-0.02em] ${c.main}`}>
           Finova
         </span>
-        <span className={`mt-1.5 text-[11px] font-semibold uppercase tracking-[0.32em] leading-none ${c.sub}`}>
+        <span className={`mt-1.5 text-[10px] font-semibold uppercase tracking-[0.32em] ${c.sub}`}>
           Corp
         </span>
       </span>
