@@ -48,5 +48,18 @@ export async function POST(req) {
     );
   }
 
-  return NextResponse.json({ ok: true, userId: data.user.id });
+  // The handle_new_user trigger normally creates the profile row, but make
+  // sure it exists even when the trigger wasn't installed in this database.
+  // Without a profile row the member stays stuck on the splash screen and
+  // never shows up in the admin members list.
+  const uid = data.user.id;
+  const { error: profErr } = await admin.from("profiles").upsert(
+    { id: uid, email, name },
+    { onConflict: "id", ignoreDuplicates: false }
+  );
+  if (profErr) {
+    console.error("[signup] profile upsert failed:", profErr.message);
+  }
+
+  return NextResponse.json({ ok: true, userId: uid });
 }
