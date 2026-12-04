@@ -22,9 +22,11 @@ function useClock() {
 }
 
 export function BalanceCarousel() {
-  const { state, actions } = useBank();
+  const { state, actions, refresh } = useBank();
   const scroller = useRef(null);
   const now = useClock();
+  const [fixing, setFixing] = useState(false);
+  const [fixError, setFixError] = useState("");
   const hide = state?.prefs.hideBalance;
   const accounts = state?.accounts || [];
   const activeId = state?.prefs.activeAccountId;
@@ -47,13 +49,44 @@ export function BalanceCarousel() {
     if (el) el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
   };
 
+  const handleFix = async () => {
+    setFixing(true);
+    setFixError("");
+    try {
+      const res = await fetch("/api/bootstrap", { method: "POST" });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        setFixError(data.error || `Bootstrap failed (${res.status})`);
+      } else {
+        await refresh();
+      }
+    } catch (e) {
+      setFixError(e.message || "Network error");
+    } finally {
+      setFixing(false);
+    }
+  };
+
   if (accounts.length === 0) {
     return (
       <div className="px-4">
         <div className="flex flex-col items-center justify-center rounded-[28px] bg-linear-to-br from-brand-600 to-brand-800 p-8 text-center text-white shadow-hero">
           <Icon.Wallet className="mb-3 size-10 text-white/60" />
-          <p className="text-lg font-semibold">{t("dash.noAccounts") || "Setting up your account…"}</p>
-          <p className="mt-1 text-sm text-white/60">{t("dash.noAccountsSub") || "Your balance will appear here shortly."}</p>
+          <p className="text-lg font-semibold">Setting up your account…</p>
+          <p className="mt-1 text-sm text-white/70">Your balance will appear here shortly.</p>
+          <Button
+            onClick={handleFix}
+            disabled={fixing}
+            size="sm"
+            className="mt-4 rounded-full bg-white text-brand-800 hover:bg-white/90"
+          >
+            {fixing ? "Setting up…" : "Set up my account"}
+          </Button>
+          {fixError && (
+            <p className="mt-3 text-xs text-red-200">
+              {fixError}
+            </p>
+          )}
         </div>
       </div>
     );

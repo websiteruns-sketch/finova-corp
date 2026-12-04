@@ -1,69 +1,59 @@
-// Finova Corp logo — the "N" monogram with gold accents over the
-// FINOVA / CORPORATE BANK wordmark. Source artwork lives in
-// public/brand/finova-logo.webp.
+// Finova Corp wordmark — text-based lockup used across the app.
 //
-//   <Logo />                 horizontal lockup — headers, sidebars
-//   <Logo showText={false} /> mark only — small spaces
-//   <LogoStacked />          mark above wordmark — splash / lock screens
+//   <Logo />                 horizontal — "Finova" with a "Corp" tag
+//   <Logo showText={false} /> the F initial only, in a rounded tile
+//   <LogoStacked />          "Finova" above a spaced "CORP" tag
 //
-// `mono` forces white (via a CSS filter) so the same image works on dark
-// panels. Everything else just scales to the height class you pass.
+// `mono` forces white text for dark panels.
 
-const LOGO_SRC = "/brand/finova-logo.webp";
-
-// Filter that collapses the colour image to pure white — used on dark panels.
-// brightness(0) → black, then invert(1) → white; drop-shadow helps the thin
-// gold strokes stay visible against dark backgrounds.
-const MONO_FILTER = "brightness(0) invert(1)";
-
-// Shared <img> wrapper. We use the full stacked artwork everywhere and crop or
-// scale with CSS, because one source keeps weight (and the brand) consistent.
-function LogoImage({ className = "", mono = false, alt = "Finova Corp", style = {} }) {
-  return (
-    <img
-      src={LOGO_SRC}
-      alt={alt}
-      className={`shrink-0 object-contain ${className}`}
-      style={{ ...(mono ? { filter: MONO_FILTER } : null), ...style }}
-    />
-  );
+function colors(mono) {
+  return {
+    main: mono ? "text-white" : "text-brand-800",
+    sub: mono ? "text-white/80" : "text-accent-600",
+    tileBg: mono ? "bg-white/15 text-white" : "bg-brand-800 text-white",
+  };
 }
 
-// Mark only — the N monogram alone, cropped from the top of the artwork.
-// The source webp is 1536×1024 with the N in roughly the top 58% of the frame
-// and the wordmark below; a background-image crop isolates the mark at any
-// size without stretching or bleeding the wordmark in.
-export function LogoMark({ className = "h-8 w-auto", mono = false }) {
+export function LogoMark({ className = "h-8 w-8", mono = false }) {
+  const c = colors(mono);
   return (
     <span
       role="img"
       aria-label="Finova"
-      className={`inline-block ${className}`}
-      style={{
-        aspectRatio: "1 / 1",
-        backgroundImage: `url(${LOGO_SRC})`,
-        backgroundRepeat: "no-repeat",
-        // The N mark is roughly 40%×55% of the artwork, centered at ~50% ~28%.
-        // Scale the background so that 40% of width → 100% of this element.
-        backgroundSize: "260% auto",
-        backgroundPosition: "50% 15%",
-        ...(mono ? { filter: MONO_FILTER } : null),
-      }}
-    />
+      className={`inline-flex items-center justify-center rounded-lg font-display font-bold ${c.tileBg} ${className}`}
+    >
+      <span className="text-[55%] leading-none">F</span>
+    </span>
   );
 }
 
-// Horizontal lockup (default) or mark only. Size with a height class.
-// The source artwork is stacked; for headers we use it at its natural
-// proportions so the wordmark reads clearly rather than squashing it.
 export function Logo({ className = "", showText = true, mono = false }) {
-  if (!showText) return <LogoMark mono={mono} className={`h-8 w-auto ${className}`} />;
-  return <LogoImage mono={mono} className={`h-10 w-auto ${className}`} />;
+  if (!showText) return <LogoMark mono={mono} className={`h-8 w-8 ${className}`} />;
+  const c = colors(mono);
+  return (
+    <span className={`inline-flex items-baseline gap-1.5 ${className}`}>
+      <span className={`font-display text-[22px] font-bold leading-none tracking-[-0.01em] ${c.main}`}>
+        Finova
+      </span>
+      <span className={`text-[10px] font-semibold uppercase tracking-[0.28em] leading-none ${c.sub}`}>
+        Corp
+      </span>
+    </span>
+  );
 }
 
-// Stacked lockup — the full supplied artwork.
-export function LogoStacked({ className = "h-32 w-auto", mono = false }) {
-  return <LogoImage mono={mono} className={className} />;
+export function LogoStacked({ className = "", mono = false }) {
+  const c = colors(mono);
+  return (
+    <span className={`inline-flex flex-col items-center ${className}`}>
+      <span className={`font-display text-[40px] font-bold leading-none tracking-[-0.02em] ${c.main}`}>
+        Finova
+      </span>
+      <span className={`mt-1 text-[11px] font-semibold uppercase tracking-[0.32em] leading-none ${c.sub}`}>
+        Corp
+      </span>
+    </span>
+  );
 }
 
 export function Avatar({ name = "", src = null, size = 40, className = "" }) {
