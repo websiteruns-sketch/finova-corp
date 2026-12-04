@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
 import {
   BadgeCheck,
   Briefcase,
@@ -100,6 +101,7 @@ function firstOpenStep(steps, app) {
 
 export function ApplicationWizard() {
   const { state, session, actions, refresh } = useBank();
+  const router = useRouter();
   const [app, setApp] = useState(null);
   const [loadError, setLoadError] = useState(false);
   const [idx, setIdx] = useState(0);
@@ -170,6 +172,9 @@ export function ApplicationWizard() {
           <div className="flex items-center gap-2">
             <LanguageSwitcher compact />
             <ThemeToggle />
+            <Button variant="outline" size="sm" onClick={() => router.push("/dashboard")}>
+              Skip for now
+            </Button>
             <Button variant="ghost" size="sm" onClick={actions.logout}>
               <LogOut data-icon="inline-start" />
               <span className="hidden sm:inline">{t("app.saveExit")}</span>

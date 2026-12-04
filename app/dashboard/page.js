@@ -6,6 +6,7 @@ import { Shell } from "@/components/Shell";
 import { DashboardHeader } from "@/components/Header";
 import { BottomNav } from "@/components/BottomNav";
 import { BalanceCarousel } from "@/components/BalanceCarousel";
+import { KycBanner, isVerified } from "@/components/KycStatus";
 import { TransactionRow } from "@/components/TransactionRow";
 import { TxDetailSheet } from "@/components/TxDetailSheet";
 import { Icon } from "@/components/icons";
@@ -47,6 +48,8 @@ export default function Dashboard() {
   const moneyOut = accountTx.filter((t) => t.dir === "debit").reduce((n, t) => n + t.amount, 0);
   const cur = active?.currency || "USD";
 
+  const verified = isVerified(state);
+
   return (
     <Shell wide>
       <DashboardHeader />
@@ -54,6 +57,7 @@ export default function Dashboard() {
         <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_320px] lg:items-start lg:gap-6">
           {/* Left column */}
           <div className="min-w-0">
+            <KycBanner />
             <div className="mt-2">
               <BalanceCarousel />
             </div>
@@ -62,15 +66,18 @@ export default function Dashboard() {
             <div className="mt-6 grid grid-cols-2 gap-3 px-4">
               {actions.map((a) => {
                 const I = a.icon;
+                const locked = !verified && (a.href === "/send" || a.href === "/receive");
                 return (
                   <Button
                     key={a.href}
-                    render={<Link href={a.href} />}
+                    render={locked ? <Link href="/application" /> : <Link href={a.href} />}
                     nativeButton={false}
                     variant={a.primary ? "default" : "outline"}
+                    aria-disabled={locked || undefined}
                     className={`h-auto min-h-[112px] flex-col items-start justify-between gap-3 rounded-2xl p-4 text-left whitespace-normal shadow-sm ${
                       a.primary ? "" : "bg-card"
-                    }`}
+                    } ${locked ? "opacity-70" : ""}`}
+                    title={locked ? "Complete verification to unlock" : undefined}
                   >
                     <span
                       className={`grid size-11 shrink-0 place-items-center rounded-xl [&_svg]:size-[22px] ${
@@ -80,9 +87,12 @@ export default function Dashboard() {
                       <I />
                     </span>
                     <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="text-[15px] leading-tight font-semibold">{t(a.key)}</span>
+                      <span className="flex items-center gap-1.5 text-[15px] leading-tight font-semibold">
+                        {t(a.key)}
+                        {locked && <Icon.Lock className="size-3.5 opacity-70" />}
+                      </span>
                       <span className={`text-xs leading-snug ${a.primary ? "text-primary-foreground/75" : "text-muted-foreground"}`}>
-                        {t(a.subKey)}
+                        {locked ? "Verify to unlock" : t(a.subKey)}
                       </span>
                     </span>
                   </Button>

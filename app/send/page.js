@@ -8,6 +8,7 @@ import { Icon } from "@/components/icons";
 import { PinPad } from "@/components/PinPad";
 import { Logo } from "@/components/Brand";
 import { SuspendedNotice } from "@/components/SuspendedNotice";
+import { KycLockedNotice, isVerified } from "@/components/KycStatus";
 import { openSupportChat } from "@/components/ChatWidget";
 import { startRouteProgress } from "@/components/RouteProgress";
 import { useBank } from "@/lib/store";
@@ -180,6 +181,16 @@ export default function SendPage() {
         <PageHeader title={t("action.send")} subtitle={t("send.unavailable")} />
         <main className="no-scrollbar flex flex-1 items-center justify-center px-5 pb-16">
           <SuspendedNotice variant="transactions" reason={state.txSuspendReason} />
+        </main>
+      </Shell>
+    );
+
+  if (!isVerified(state))
+    return (
+      <Shell>
+        <PageHeader title={t("action.send")} subtitle="Verification required" />
+        <main className="no-scrollbar flex flex-1 items-center justify-center px-5 pb-16">
+          <KycLockedNotice action="send money" />
         </main>
       </Shell>
     );

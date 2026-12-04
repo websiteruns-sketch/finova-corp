@@ -53,13 +53,15 @@ export function AppGate({ children }) {
 
   if (!state) return <Splash />; // signed in, loading account data
 
-  if (state.status === "pending") {
-    // Self-service applicants finish their profile (details, documents) before
-    // support reviews them. PINs are issued by admins, not set by members.
-    if (state.applicationStage === "in_progress" || state.applicationStage === "info_requested") {
-      return <ApplicationWizard />;
-    }
+  // The KYC wizard lives at /application. Members can start it, skip back to
+  // the dashboard, and resume later — the dashboard shows a banner and the
+  // transfer screens stay locked until support has verified them. Only the
+  // "submitted, waiting for review" state still blocks the whole app.
+  if (state.status === "pending" && state.applicationStage === "submitted") {
     return <PendingScreen onLogout={actions.logout} onRefresh={refresh} />;
+  }
+  if (state.status === "pending" && pathname.startsWith("/application")) {
+    return <ApplicationWizard />;
   }
 
   if (state.status === "suspended") {
