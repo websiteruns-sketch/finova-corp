@@ -102,6 +102,43 @@ const TESTIMONIALS = [
   { name: "Robert Hammond", quote: "After 30 years with a big bank, switching felt daunting. Finova made it simple — and I actually reach a human when I call." },
 ];
 
+const STATS = [
+  { value: "80+", label: "Years of service" },
+  { value: "$12B", label: "Assets under management" },
+  { value: "420K", label: "Members strong" },
+  { value: "A+", label: "BBB rating" },
+];
+
+const PRODUCTS = [
+  {
+    icon: Icon.User,
+    tag: "Personal",
+    title: "Everyday banking, reimagined",
+    body: "Checking, savings and certificates with no monthly fees, mobile deposits and 55,000+ free ATMs nationwide.",
+    href: "/banking/personal",
+  },
+  {
+    icon: Icon.Building,
+    tag: "Business",
+    title: "Built for ambitious teams",
+    body: "Treasury, merchant services, payroll and credit — all on a single dashboard with a dedicated relationship manager.",
+    href: "/banking/business",
+  },
+  {
+    icon: Icon.Bank,
+    tag: "Wealth",
+    title: "Advice from people who answer",
+    body: "Retirement planning, investment management and private banking from fiduciaries who pick up the phone.",
+    href: "/banking/corporate",
+  },
+];
+
+const SECURITY = [
+  { icon: Icon.Shield, title: "24/7 fraud monitoring", body: "Our team watches every transaction, around the clock, and alerts you the moment something looks off." },
+  { icon: Icon.Lock, title: "Biometric sign-in", body: "Face ID and fingerprint unlock, PIN-protected transfers, and encrypted device binding on every session." },
+  { icon: Icon.Check, title: "$0 fraud liability", body: "If fraud ever happens on your Finova account, you pay nothing. We cover it, every time, no questions." },
+];
+
 /* ----------------------------------------------------------------- hooks */
 function useReveal() {
   const ref = useRef(null);
@@ -539,15 +576,215 @@ function AboutSection() {
   );
 }
 
+/* -------------------------------------------------------------- stats bar */
+function StatsBar() {
+  return (
+    <section className="border-b border-surface-sunken bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-10 md:py-14">
+        <div className="grid grid-cols-2 gap-6 md:grid-cols-4">
+          {STATS.map((s, i) => (
+            <Reveal key={s.label} delay={i * 80} className="text-center">
+              <p className="font-display text-[40px] font-bold leading-none tracking-[-0.03em] text-brand-700 md:text-[52px]">
+                {s.value}
+              </p>
+              <p className="mt-3 text-[12px] font-semibold uppercase tracking-widest text-fg-soft">
+                {s.label}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------- products */
+function Products() {
+  return (
+    <section className="bg-surface">
+      <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+        <Reveal className="mx-auto max-w-2xl text-center">
+          <p className="text-[12px] font-semibold uppercase tracking-widest text-brand-600">What we do</p>
+          <h2 className="mt-2 font-display text-[32px] font-bold tracking-[-0.02em] text-fg md:text-[44px]">
+            Three ways to bank with Finova
+          </h2>
+          <p className="mt-4 text-[15px] leading-relaxed text-fg-soft">
+            Whether you&apos;re starting out, running a business, or planning what&apos;s next — there&apos;s a
+            Finova account built for the way you actually live.
+          </p>
+        </Reveal>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {PRODUCTS.map((p, i) => (
+            <Reveal key={p.tag} delay={i * 100}>
+              <Link
+                href={p.href}
+                className="group flex h-full flex-col rounded-2xl border border-surface-sunken bg-surface p-7 transition hover:-translate-y-1 hover:border-brand-200 hover:shadow-pop"
+              >
+                <span className="grid h-12 w-12 place-items-center rounded-xl bg-brand-50 text-brand-700 transition group-hover:bg-brand-600 group-hover:text-white">
+                  <p.icon className="h-6 w-6" />
+                </span>
+                <p className="mt-6 text-[11px] font-semibold uppercase tracking-widest text-brand-600">{p.tag}</p>
+                <h3 className="mt-2 font-display text-[22px] font-bold leading-snug tracking-[-0.01em] text-fg">
+                  {p.title}
+                </h3>
+                <p className="mt-3 flex-1 text-[14px] leading-relaxed text-fg-soft">{p.body}</p>
+                <span className="mt-6 inline-flex items-center gap-2 text-[13px] font-semibold text-brand-600">
+                  Explore accounts
+                  <Icon.ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
+                </span>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* -------------------------------------------------------------- security */
+function SecuritySection() {
+  return (
+    <section id="security" className="bg-linear-to-br from-navy-deep to-navy text-white">
+      <div className="mx-auto max-w-6xl px-5 py-14 md:py-20">
+        <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
+          <Reveal>
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-accent-400">
+              <Icon.Shield className="h-3.5 w-3.5" /> Finova Shield&trade;
+            </span>
+            <h2 className="mt-5 font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] md:text-[46px]">
+              Your money, watched by people who care.
+            </h2>
+            <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/70">
+              Banking at Finova comes with proactive fraud monitoring, biometric sign-in and zero-liability
+              protection. If anything ever goes wrong, our team is ready — not a script.
+            </p>
+            <Link
+              href="/signup"
+              className="mt-7 inline-flex items-center gap-2 rounded-full bg-accent-500 px-6 py-3 text-[14px] font-semibold text-navy transition hover:bg-accent-400"
+            >
+              Open a protected account
+              <Icon.ArrowRight className="h-4 w-4" />
+            </Link>
+          </Reveal>
+          <div className="grid gap-4">
+            {SECURITY.map((s, i) => (
+              <Reveal key={s.title} delay={i * 100}>
+                <div className="flex gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 backdrop-blur-sm transition hover:border-white/20 hover:bg-white/10">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-accent-500/20 text-accent-400">
+                    <s.icon className="h-5 w-5" />
+                  </span>
+                  <div>
+                    <h3 className="font-display text-[17px] font-semibold tracking-[-0.01em]">{s.title}</h3>
+                    <p className="mt-1 text-[13px] leading-relaxed text-white/60">{s.body}</p>
+                  </div>
+                </div>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ---------------------------------------------------------------- app cta */
+function AppCta() {
+  return (
+    <section className="bg-brand-50">
+      <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:py-20">
+        <Reveal>
+          <p className="text-[12px] font-semibold uppercase tracking-widest text-brand-600">Finova Mobile</p>
+          <h2 className="mt-2 font-display text-[32px] font-bold leading-tight tracking-[-0.02em] text-fg md:text-[44px]">
+            Your branch, in your pocket.
+          </h2>
+          <p className="mt-5 text-[15px] leading-relaxed text-fg-soft">
+            Check balances, send money, deposit checks and chat with your advisor — any time of day,
+            without waiting on hold. Our app is rated 4.9 across iOS and Android.
+          </p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Link
+              href="/login"
+              className="inline-flex items-center gap-2 rounded-full bg-brand-700 px-6 py-3 text-[14px] font-semibold text-white transition hover:bg-brand-800"
+            >
+              <Icon.Phone className="h-4 w-4" />
+              Sign in
+            </Link>
+            <Link
+              href="/signup"
+              className="inline-flex items-center gap-2 rounded-full border border-brand-200 bg-surface px-6 py-3 text-[14px] font-semibold text-brand-700 transition hover:border-brand-400"
+            >
+              Open an account
+              <Icon.ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-8 flex items-center gap-4 text-[12px] text-fg-soft">
+            <div className="flex items-center gap-1">
+              {[0, 1, 2, 3, 4].map((n) => (
+                <Icon.Check key={n} className="h-4 w-4 text-accent-500" />
+              ))}
+            </div>
+            <span>4.9 average · 120K+ reviews · updated weekly</span>
+          </div>
+        </Reveal>
+        <Reveal delay={120}>
+          <div className="relative mx-auto aspect-[9/16] w-full max-w-[280px] rounded-[36px] border-8 border-navy-deep bg-navy-deep shadow-pop">
+            <div className="absolute inset-0 overflow-hidden rounded-[28px] bg-linear-to-br from-brand-700 to-navy-deep p-5 text-white">
+              <div className="flex items-center justify-between text-[10px] opacity-70">
+                <span>9:41</span>
+                <span className="flex gap-1"><span>5G</span> <span>100%</span></span>
+              </div>
+              <div className="mt-6">
+                <p className="text-[11px] opacity-70">Good morning, Jamie</p>
+                <p className="mt-6 text-[11px] opacity-70">Available balance</p>
+                <p className="mt-1 font-display text-[32px] font-bold tracking-tight">$18,420.73</p>
+                <div className="mt-3 flex items-center gap-1 text-[10px] text-accent-400">
+                  <Icon.Growth className="h-3 w-3" /> +$320 this week
+                </div>
+              </div>
+              <div className="mt-8 grid grid-cols-3 gap-2">
+                {[
+                  { I: Icon.Send, label: "Send" },
+                  { I: Icon.Receive, label: "Receive" },
+                  { I: Icon.Card, label: "Cards" },
+                ].map((a) => (
+                  <div key={a.label} className="flex flex-col items-center gap-1.5 rounded-xl bg-white/10 py-3">
+                    <a.I className="h-4 w-4 text-accent-400" />
+                    <span className="text-[9px]">{a.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="mt-5 rounded-xl bg-white/10 p-3">
+                <p className="text-[10px] opacity-70">Recent</p>
+                <div className="mt-2 flex items-center justify-between text-[11px]">
+                  <span>Corner Cafe</span>
+                  <span className="text-accent-400">-$4.80</span>
+                </div>
+                <div className="mt-1 flex items-center justify-between text-[11px]">
+                  <span>Paycheck</span>
+                  <span className="text-accent-400">+$2,120</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </Reveal>
+      </div>
+    </section>
+  );
+}
+
 /* ---------------------------------------------------------------- page */
 export default function LandingPage() {
   return (
     <div className="min-h-screen bg-surface text-fg">
       <MarketingHeader />
       <Hero />
+      <StatsBar />
       <RatesPanel />
+      <Products />
       <QuickLinks />
       <PromoFeature />
+      <SecuritySection />
+      <AppCta />
       <Articles />
       <Testimonials />
       <InfoStrip />

@@ -1,6 +1,6 @@
 import "./globals.css";
 import { GeistMono } from "geist/font/mono";
-import { Poppins, Playfair_Display } from "next/font/google";
+import { Inter, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import { BankProvider } from "@/lib/store";
 import { AppGate } from "@/components/AppGate";
@@ -9,10 +9,12 @@ import { ChatWidget } from "@/components/ChatWidget";
 import { ThemeProvider, THEME_INIT_SCRIPT } from "@/lib/theme";
 import { LanguageProvider } from "@/lib/language";
 
-const poppins = Poppins({
+// Variable font — "Inter Display" is Inter's larger-optical-size variant,
+// exposed via the opsz axis. Loading the variable file gives us both.
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-poppins",
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-sans-main",
   display: "swap",
 });
 
@@ -39,7 +41,7 @@ export const viewport = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`${poppins.variable} ${GeistMono.variable} ${playfair.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${GeistMono.variable} ${playfair.variable}`} suppressHydrationWarning>
       <body>
         {/* Sets the dark/light class before first paint — avoids a flash.
             beforeInteractive makes Next.js hoist and run this ahead of

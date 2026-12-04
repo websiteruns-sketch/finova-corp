@@ -309,7 +309,8 @@ body {
   background: rgb(var(--surface-sunken));
   font-feature-settings: "ss01", "cv11";
   color: rgb(var(--fg));
-  font-family: var(--font-poppins), system-ui, sans-serif;
+  font-family: var(--font-sans-main), "Inter Display", "Inter", system-ui, sans-serif;
+  font-optical-sizing: auto;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -351,6 +352,13 @@ body {
 }
 
 .font-display {
+  font-family: var(--font-sans-main), "Inter Display", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+  font-optical-sizing: auto;
+  font-variation-settings: "opsz" 32;
+}
+
+.font-serif-display {
   font-family: var(--font-playfair), Georgia, serif;
 }
 
@@ -363,8 +371,8 @@ body {
   ---break---
 */
 @theme inline {
-  --font-heading: var(--font-poppins), system-ui, sans-serif;
-  --font-sans: var(--font-poppins), system-ui, sans-serif;
+  --font-heading: var(--font-sans-main), "Inter Display", "Inter", system-ui, sans-serif;
+  --font-sans: var(--font-sans-main), "Inter Display", "Inter", system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);

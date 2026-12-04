@@ -119,8 +119,8 @@ function MobileNav({ onClose }) {
       <div className="absolute inset-y-0 right-0 flex w-[86%] max-w-sm flex-col overflow-y-auto bg-surface p-5 shadow-pop">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <Logo showText={false} className="h-10 w-auto" />
-            <span className="font-display text-[22px] font-semibold text-fg">Finova Corp</span>
+            <Logo showText={false} className="h-10 w-10" />
+            <span className="font-display text-[22px] font-semibold tracking-[-0.02em] text-fg">Finova Corp</span>
           </div>
           <button onClick={onClose} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-full text-fg-soft hover:bg-surface-muted">
             <Icon.Close className="h-5 w-5" />
@@ -198,9 +198,9 @@ export function MarketingHeader() {
         </div>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
           <Link href="/" aria-label="Finova Corp home" className="group flex items-center gap-2.5">
-            <Logo showText={false} className="h-11 w-auto" />
+            <Logo showText={false} className="h-11 w-11" />
             <span className="leading-none">
-              <span className="block font-display text-[26px] font-semibold tracking-[-0.01em] text-fg">Finova</span>
+              <span className="block font-display text-[26px] font-semibold tracking-[-0.02em] text-fg">Finova</span>
               <span className="mt-0.5 block text-[9.5px] font-semibold uppercase tracking-[0.28em] text-brand-700">Corp</span>
             </span>
           </Link>
@@ -249,9 +249,12 @@ export function MarketingFooter() {
       <div className="mx-auto max-w-6xl px-5 py-12">
         <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
           <div>
-            <Link href="/" className="inline-block">
-              <span className="block font-display text-[32px] font-bold tracking-[-0.01em] text-white">Finova</span>
-              <span className="mt-0.5 block text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-400">Corp</span>
+            <Link href="/" className="inline-flex items-center gap-3">
+              <Logo showText={false} className="h-12 w-12" />
+              <span className="inline-flex flex-col leading-none">
+                <span className="block font-display text-[30px] font-bold tracking-[-0.02em] text-white">Finova</span>
+                <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-400">Corp</span>
+              </span>
             </Link>
             <h3 className="mt-4 text-sm font-semibold text-white">Member Services</h3>
             <ul className="mt-3 space-y-2 text-sm">
