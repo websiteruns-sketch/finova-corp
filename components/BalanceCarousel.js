@@ -123,6 +123,21 @@ export function BalanceCarousel() {
           <HeroCard key={acc.id} acc={acc} hide={hide} now={now} onToggleHide={actions.toggleHideBalance} />
         ))}
       </div>
+      {accounts.length > 1 && (
+        <div className="mt-3 flex justify-center gap-1.5" role="tablist" aria-label="Account pages">
+          {accounts.map((a, i) => (
+            <button
+              key={a.id}
+              onClick={() => jumpTo(i)}
+              aria-label={`Go to ${a.label}`}
+              aria-current={i === activeIndex}
+              className={`h-1.5 rounded-full transition-all duration-200 ${
+                i === activeIndex ? "w-6 bg-primary" : "w-1.5 bg-muted-foreground/30 hover:bg-muted-foreground/60"
+              }`}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 }

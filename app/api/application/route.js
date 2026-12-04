@@ -162,7 +162,8 @@ export async function POST(req) {
         const problems = validateApplication(accountType, data, documents);
         const signature = String(data.signature || "").trim();
         if (problems.length) return json({ ok: false, error: "incomplete", problems }, 400);
-        if (!data.pinSet) return json({ ok: false, error: "pin" }, 400);
+        // The withdrawal PIN is issued by an admin after approval — members
+        // don't set one during the application.
         if (!data.declAccurate || !data.declConsent || !data.declTerms || signature.length < 3) {
           return json({ ok: false, error: "declarations" }, 400);
         }

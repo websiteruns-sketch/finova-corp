@@ -92,10 +92,6 @@ async function api(method, body) {
 function firstOpenStep(steps, app) {
   for (let i = 0; i < steps.length; i++) {
     const s = steps[i];
-    if (s.id === "security") {
-      if (!app.data.pinSet) return i;
-      continue;
-    }
     if (s.id === "review") return i;
     if (Object.keys(validateStep(s, app.data, app.documents)).length) return i;
   }
@@ -152,7 +148,7 @@ export function ApplicationWizard() {
   const corporate = app.accountType === "corporate";
   const phaseSteps = (p) => steps.map((s, i) => ({ s, i })).filter(({ s }) => s.phase === p);
   const stepDone = (s) =>
-    s.id === "security" ? !!app.data.pinSet : s.id === "review" ? false : Object.keys(validateStep(s, app.data, app.documents)).length === 0;
+    s.id === "review" ? false : Object.keys(validateStep(s, app.data, app.documents)).length === 0;
   // Phase 1 (login) counts as the first finished step.
   const progress = Math.round(((idx + 1) / (steps.length + 1)) * 100);
   const inPhase = phaseSteps(step.phase);
@@ -312,9 +308,7 @@ function StepView({ step, app, corporate, uid, onUpdate, onBack, onNext, onEdit,
           </div>
         </div>
       </CardHeader>
-      {step.id === "security" ? (
-        <SecurityStep app={app} onUpdate={onUpdate} onBack={onBack} onNext={onNext} />
-      ) : step.id === "review" ? (
+      {step.id === "review" ? (
         <ReviewStep app={app} steps={steps} corporate={corporate} onUpdate={onUpdate} onBack={onBack} onEdit={onEdit} onSubmitted={onSubmitted} />
       ) : (
         <FormStep step={step} app={app} uid={uid} corporate={corporate} onUpdate={onUpdate} onBack={onBack} onNext={onNext} />
@@ -806,7 +800,7 @@ function ReviewStep({ app, steps, corporate, onUpdate, onBack, onEdit, onSubmitt
   const [error, setError] = useState("");
 
   const incomplete = steps.filter((s) =>
-    s.id === "security" ? !app.data.pinSet : !s.custom && Object.keys(validateStep(s, app.data, app.documents)).length > 0
+    !s.custom && Object.keys(validateStep(s, app.data, app.documents)).length > 0
   );
   const ready = incomplete.length === 0 && decl.declAccurate && decl.declConsent && decl.declTerms && signature.trim().length >= 3;
 

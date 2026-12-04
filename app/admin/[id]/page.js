@@ -165,7 +165,12 @@ function ManageUser() {
 }
 
 /* ---------- Accounts ---------- */
-const CURRENCIES = ["USD", "EUR", "GBP", "CAD", "AUD", "JPY"];
+const CURRENCIES = [
+  "USD", "EUR", "GBP", "CAD", "AUD", "JPY",
+  "CHF", "BRL", "CNY", "SEK", "NOK", "DKK",
+  "SGD", "HKD", "MXN", "INR", "ZAR", "NGN",
+  "AED", "TRY", "PLN", "NZD", "KRW",
+];
 const ACCOUNT_TYPES = ["Checking", "Savings", "Multi-currency", "Business"];
 
 function AccountsCard({ user, call }) {

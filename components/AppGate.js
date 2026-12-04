@@ -3,23 +3,19 @@
 import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useBank } from "@/lib/store";
-import { PinPad } from "./PinPad";
-import { LogoStacked, Avatar } from "./Brand";
+import { LogoStacked } from "./Brand";
 import { Icon } from "./icons";
 import { SuspendedNotice } from "./SuspendedNotice";
 import { ApplicationWizard } from "./application/ApplicationWizard";
 import { Onboarding } from "./application/Onboarding";
-import { openSupportChat } from "./ChatWidget";
 import { isAdminEmailClient } from "@/lib/adminAuth";
-import { BRAND } from "@/lib/data";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Spinner } from "@/components/ui/spinner";
 import { t } from "@/lib/i18n";
 
-const UNLOCK_KEY = "mw_unlocked";
-// Routes that never require the app lock / session — auth, admin, and every
-// public marketing page.
+// Routes that never require a session — auth, admin, and every public
+// marketing page.
 const PUBLIC_PREFIXES = ["/", "/login", "/signup", "/admin", "/banking", "/loans", "/insurance"];
 const isPublic = (path) =>
   PUBLIC_PREFIXES.some((p) => path === p || path.startsWith(p + "/"));
@@ -28,39 +24,28 @@ export function AppGate({ children }) {
   const { hydrated, state, session, actions, refresh } = useBank();
   const pathname = usePathname();
   const router = useRouter();
-  const [unlocked, setUnlocked] = useState(false);
-  const [checked, setChecked] = useState(false);
 
   const loggedIn = !!session;
   const isAdmin = loggedIn && isAdminEmailClient(session.email);
 
-  // Re-sync the unlock flag on mount and whenever auth/route changes
-  // (e.g. right after login sets it).
-  useEffect(() => {
-    try {
-      setUnlocked(sessionStorage.getItem(UNLOCK_KEY) === "1");
-    } catch (e) {}
-    setChecked(true);
-  }, [loggedIn, pathname]);
-
   // Redirect to login when a private route is visited with no session.
   useEffect(() => {
-    if (hydrated && checked && !isPublic(pathname) && !loggedIn) {
+    if (hydrated && !isPublic(pathname) && !loggedIn) {
       router.replace("/login");
     }
-  }, [hydrated, checked, pathname, loggedIn, router]);
+  }, [hydrated, pathname, loggedIn, router]);
 
   // Keep admins in the admin console — the consumer app is separate.
   useEffect(() => {
-    if (hydrated && checked && isAdmin && !isPublic(pathname)) {
+    if (hydrated && isAdmin && !isPublic(pathname)) {
       router.replace("/admin");
     }
-  }, [hydrated, checked, isAdmin, pathname, router]);
+  }, [hydrated, isAdmin, pathname, router]);
 
   // Public marketing / auth / admin routes render immediately.
   if (isPublic(pathname)) return children;
 
-  if (!hydrated || !checked) return <Splash />;
+  if (!hydrated) return <Splash />;
 
   if (!loggedIn) return <Splash />; // redirecting to /login
 
@@ -69,8 +54,8 @@ export function AppGate({ children }) {
   if (!state) return <Splash />; // signed in, loading account data
 
   if (state.status === "pending") {
-    // Self-service applicants fill in phases 2–3 (details, identity
-    // documents, PIN) before their application goes to support.
+    // Self-service applicants finish their profile (details, documents) before
+    // support reviews them. PINs are issued by admins, not set by members.
     if (state.applicationStage === "in_progress" || state.applicationStage === "info_requested") {
       return <ApplicationWizard />;
     }
@@ -79,30 +64,6 @@ export function AppGate({ children }) {
 
   if (state.status === "suspended") {
     return <SuspendedScreen reason={state.suspendReason} onLogout={actions.logout} />;
-  }
-
-  if (!unlocked) {
-    return (
-      <LockScreen
-        user={state}
-        verify={actions.verifyPin}
-        onFailure={() =>
-          actions.logActivity({
-            kind: "security",
-            title: "Failed app unlock",
-            detail: "Incorrect PIN on the lock screen",
-            status: "failed",
-          })
-        }
-        onLogout={actions.logout}
-        onUnlock={() => {
-          try {
-            sessionStorage.setItem(UNLOCK_KEY, "1");
-          } catch (e) {}
-          setUnlocked(true);
-        }}
-      />
-    );
   }
 
   // First visit after approval: the welcome walkthrough (self-signups only).
@@ -118,47 +79,6 @@ function Splash() {
         <LogoStacked className="h-36 w-auto" />
         <Spinner className="mt-8 size-6 text-primary" />
       </div>
-    </div>
-  );
-}
-
-function LockScreen({ user, verify, onUnlock, onLogout, onFailure }) {
-  const [errorSignal, setErrorSignal] = useState(0);
-  const [error, setError] = useState("");
-
-  const handle = (pin) => {
-    if (verify(pin)) {
-      setError("");
-      onUnlock();
-    } else {
-      setError(t("lock.wrongPin"));
-      setErrorSignal((n) => n + 1);
-      onFailure?.();
-    }
-  };
-
-  return (
-    <div className="flex min-h-dvh w-full flex-col bg-linear-to-b from-brand-700 to-brand-900 text-white">
-      <div className="mx-auto flex w-full max-w-sm flex-1 flex-col items-center px-6 pt-16">
-        <LogoStacked mono className="h-24 w-auto" />
-        <div className="mt-10 flex flex-col items-center">
-          <Avatar name={user.name} src={user.avatar} size={64} />
-          <p className="mt-3 text-lg font-semibold">{t("lock.welcome", { name: user.name.split(" ")[0] })}</p>
-          <p className="text-sm text-white/70">{t("lock.enterPin")}</p>
-        </div>
-        <div className="mt-8 w-full">
-          <PinPad dark onComplete={handle} error={error} errorSignal={errorSignal} />
-        </div>
-        <Button variant="link" onClick={openSupportChat} className="mt-6 text-white">
-          {t("lock.forgot")}
-        </Button>
-        <Button variant="ghost" onClick={onLogout} className="mt-1 text-white/80 hover:bg-white/10 hover:text-white">
-          {t("lock.notYou")}
-        </Button>
-      </div>
-      <p className="pb-[max(20px,env(safe-area-inset-bottom))] pt-4 text-center text-[11px] text-white/50">
-        {BRAND.name} · {t("lock.secured")}
-      </p>
     </div>
   );
 }
