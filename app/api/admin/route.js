@@ -87,10 +87,17 @@ export async function POST(req) {
     switch (action) {
       /* ----- read ----- */
       case "listUsers": {
-        const { data: profiles } = await admin
+        const { data: profiles, error: profErr } = await admin
           .from("profiles")
           .select("*")
           .order("created_at", { ascending: false });
+        if (profErr) {
+          console.error("[admin.listUsers] profiles query failed:", profErr.message);
+          return NextResponse.json(
+            { error: `Profiles table error: ${profErr.message}` },
+            { status: 500 }
+          );
+        }
         const { data: accounts } = await admin
           .from("accounts")
           .select("id,user_id,currency,balance");

@@ -41,12 +41,17 @@ function AdminDashboard() {
   const [pendingTx, setPendingTx] = useState(0);
   const [creating, setCreating] = useState(false);
   const [deleting, setDeleting] = useState(null);
+  const [loadError, setLoadError] = useState("");
 
   const load = async () => {
+    setLoadError("");
     const r = await adminApi("listUsers");
     if (r.ok) {
       setUsers(r.users);
       setPendingTx(r.pendingTx || 0);
+    } else {
+      setLoadError(r.error || "Could not load members.");
+      setUsers([]); // unblock the skeleton so we can show the error
     }
   };
   useEffect(() => {
@@ -66,6 +71,16 @@ function AdminDashboard() {
     );
   }
 
+  const errorBanner = loadError ? (
+    <div className="rounded-xl border border-destructive/40 bg-destructive/5 p-4 text-sm text-destructive">
+      <p className="font-semibold">Members could not be loaded.</p>
+      <p className="mt-1 text-xs opacity-80">{loadError}</p>
+      <Button onClick={load} size="sm" variant="outline" className="mt-3">
+        Retry
+      </Button>
+    </div>
+  ) : null;
+
   const totalUSD = users.reduce((s, u) => s + (u.usdCurrency === "USD" ? u.usdBalance || 0 : 0), 0);
   const pendingCount = users.filter((u) => u.status === "pending").length;
 
@@ -76,6 +91,7 @@ function AdminDashboard() {
 
   return (
     <div className="flex flex-col gap-6">
+      {errorBanner}
       <div className="grid grid-cols-2 gap-4 sm:grid-cols-5">
         <Stat label="Members" value={users.length} />
         <Stat label="Pending" value={pendingCount} highlight={pendingCount > 0} />

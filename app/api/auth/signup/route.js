@@ -27,38 +27,66 @@ export async function POST(req) {
   }
 
   const admin = getAdminSupabase();
-  const { data, error } = await admin.auth.admin.createUser({
+
+  // Step 1: create the auth user (auto-confirmed, no verification email).
+  const { data: created, error: createErr } = await admin.auth.admin.createUser({
     email,
     password,
     email_confirm: true,
     user_metadata: { name, ...meta },
   });
-
-  if (error) {
-    const exists = /already|registered|exists/i.test(error.message);
+  if (createErr) {
+    const exists = /already|registered|exists/i.test(createErr.message);
+    console.error("[signup] createUser failed:", createErr.message);
     return NextResponse.json(
       {
         ok: false,
         exists,
         error: exists
           ? "An account with this email already exists. Please sign in."
-          : error.message,
+          : createErr.message,
       },
       { status: exists ? 409 : 400 }
     );
   }
+  const uid = created.user.id;
 
-  // The handle_new_user trigger normally creates the profile row, but make
-  // sure it exists even when the trigger wasn't installed in this database.
-  // Without a profile row the member stays stuck on the splash screen and
-  // never shows up in the admin members list.
-  const uid = data.user.id;
-  const { error: profErr } = await admin.from("profiles").upsert(
-    { id: uid, email, name },
-    { onConflict: "id", ignoreDuplicates: false }
-  );
-  if (profErr) {
-    console.error("[signup] profile upsert failed:", profErr.message);
+  // Step 2: guarantee the profile row exists. The handle_new_user trigger
+  // normally handles this, but if it was never installed on this database
+  // (or it fired and then something cleaned it up), the member would stay
+  // invisible to the admin panel and stuck on the splash screen. Try an
+  // insert, and fall back to an update if the trigger beat us to it.
+  const profileRow = { id: uid, email, name };
+  const { error: insertErr } = await admin.from("profiles").insert(profileRow);
+  if (insertErr && !/duplicate|conflict|already/i.test(insertErr.message)) {
+    console.error("[signup] profile insert failed:", insertErr.message);
+    // Roll the auth user back so they can retry cleanly.
+    await admin.auth.admin.deleteUser(uid).catch(() => {});
+    return NextResponse.json(
+      { ok: false, error: `Profile could not be created: ${insertErr.message}` },
+      { status: 500 }
+    );
+  }
+  if (insertErr) {
+    // Row already existed (from the trigger) — update the name/email to match.
+    const { error: updateErr } = await admin
+      .from("profiles")
+      .update({ email, name })
+      .eq("id", uid);
+    if (updateErr) {
+      console.error("[signup] profile update failed:", updateErr.message);
+    }
+  }
+
+  // Step 3: verify the row is really there before we tell the client it's ok.
+  const { data: check } = await admin.from("profiles").select("id").eq("id", uid).maybeSingle();
+  if (!check) {
+    console.error("[signup] profile verification failed — row missing after insert");
+    await admin.auth.admin.deleteUser(uid).catch(() => {});
+    return NextResponse.json(
+      { ok: false, error: "Profile could not be saved. Check the Supabase schema." },
+      { status: 500 }
+    );
   }
 
   return NextResponse.json({ ok: true, userId: uid });
