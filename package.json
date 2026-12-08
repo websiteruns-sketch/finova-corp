@@ -5,10 +5,13 @@
   "scripts": {
     "dev": "next dev -p 3211",
     "build": "next build",
-    "start": "next start -p 3211",
+    "start": "next start -p ${PORT:-3211}",
     "lint": "next lint",
     "telegram:chat-id": "node scripts/telegram-chat-id.mjs",
     "seed:admin": "node scripts/seed-admin.mjs"
+  },
+  "engines": {
+    "node": ">=20"
   },
   "dependencies": {
     "@base-ui/react": "^1.8.0",

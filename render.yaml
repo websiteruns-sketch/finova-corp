@@ -1,0 +1,54 @@
+services:
+  - type: web
+    name: finova-corp
+    runtime: node
+    plan: starter
+    region: oregon
+    branch: main
+    buildCommand: npm ci && npm run build
+    startCommand: npm run start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      # --- Supabase ---
+      - key: NEXT_PUBLIC_SUPABASE_URL
+        sync: false
+      - key: NEXT_PUBLIC_SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      # --- Admin allowlist (same value in both) ---
+      - key: ADMIN_EMAILS
+        sync: false
+      - key: NEXT_PUBLIC_ADMIN_EMAILS
+        sync: false
+      # --- Site URL (set to your Render URL, no trailing slash) ---
+      - key: NEXT_PUBLIC_SITE_URL
+        sync: false
+      # --- Telegram support alerts ---
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
+      # --- Email (Resend) ---
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_FROM
+        sync: false
+      - key: EMAIL_REPLY_TO
+        sync: false
+      - key: ALERT_EMAIL
+        sync: false
+      - key: NOTIFY_EMAILS
+        sync: false
+      - key: ALERT_DEBOUNCE_SECONDS
+        sync: false
+      # --- Optional: static OTP for demos ---
+      - key: OTP_STATIC
+        sync: false
+      - key: NEXT_PUBLIC_DEMO_OTP
+        sync: false
