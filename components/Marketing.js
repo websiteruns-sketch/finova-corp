@@ -193,7 +193,7 @@ export function MarketingHeader() {
         <div className="hidden bg-navy text-[12px] text-white/80 md:block">
           <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-1.5">
             <span className="flex items-center gap-2"><Icon.Shield className="h-3.5 w-3.5 text-accent-400" /> Federally insured by NCUA · Building Strength Together</span>
-            <span className="flex items-center gap-5"><span>support@finovacorp.net</span><span>Routing # 251480576</span></span>
+            <span className="flex items-center gap-5"><span>support@finovacorp.online</span><span>Routing # 251480576</span></span>
           </div>
         </div>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
@@ -261,7 +261,7 @@ export function MarketingFooter() {
               <li><Link href="#" className="transition hover:text-accent-400">Loan Payments</Link></li>
               <li><Link href="#" className="transition hover:text-accent-400">Referral Service</Link></li>
               <li><Link href="#" className="transition hover:text-accent-400">Finova Security&trade;</Link></li>
-              <li><a href="mailto:support@finovacorp.net" className="transition hover:text-accent-400">Email Us</a></li>
+              <li><a href="mailto:support@finovacorp.online" className="transition hover:text-accent-400">Email Us</a></li>
             </ul>
           </div>
           {NAV.filter((g) => g.items).map((g) => (

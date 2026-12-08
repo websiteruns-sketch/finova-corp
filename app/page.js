@@ -49,9 +49,9 @@ const RATE_TABS = [
 ];
 
 const MEMBER_CARE = [
-  { icon: Icon.Chat, label: "Send Us a Message", href: "mailto:support@finovacorp.net" },
+  { icon: Icon.Chat, label: "Send Us a Message", href: "mailto:support@finovacorp.online" },
   { icon: Icon.Phone, label: "Call Us", href: "tel:+13459498200" },
-  { icon: Icon.Calendar, label: "Schedule an Appointment", href: "mailto:support@finovacorp.net" },
+  { icon: Icon.Calendar, label: "Schedule an Appointment", href: "mailto:support@finovacorp.online" },
   { icon: Icon.Shield, label: "FAQs and Support", href: "#faq" },
 ];
 
@@ -504,8 +504,8 @@ function InfoStrip() {
         </div>
         <div className="text-center">
           <h3 className="font-display text-[14px] font-bold uppercase tracking-wider text-fg">Customer Service</h3>
-          <a href="mailto:support@finovacorp.net" className="mt-1 block text-[14px] font-medium text-brand-600 hover:underline">
-            support@finovacorp.net
+          <a href="mailto:support@finovacorp.online" className="mt-1 block text-[14px] font-medium text-brand-600 hover:underline">
+            support@finovacorp.online
           </a>
         </div>
         <div className="text-center">

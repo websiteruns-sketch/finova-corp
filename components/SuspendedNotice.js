@@ -35,7 +35,7 @@ export function SuspendedNotice({ variant = "account", reason, children }) {
             })}
           </AlertDescription>
         </Alert>
-        <Button render={<a href="mailto:support@finovacorp.com" />} nativeButton={false} size="lg" className="h-12 w-full max-w-[320px] rounded-xl">
+        <Button render={<a href="mailto:support@finovacorp.online" />} nativeButton={false} size="lg" className="h-12 w-full max-w-[320px] rounded-xl">
           <Icon.Chat data-icon="inline-start" /> {t("common.contactSupport")}
         </Button>
         {children}

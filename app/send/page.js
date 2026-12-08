@@ -1025,7 +1025,7 @@ async function generateReceipt({ amountStr, status, recipientName, rows, ref }) 
   ctx.font = `500 13px ${FONT}`;
   ctx.textAlign = "center";
   ctx.fillText(t("send.img.footer"), width / 2, y + 24);
-  ctx.fillText(t("send.img.questions", { email: "support@finovacorp.com" }), width / 2, y + 46);
+  ctx.fillText(t("send.img.questions", { email: "support@finovacorp.online" }), width / 2, y + 46);
   ctx.textAlign = "left";
 
   const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
