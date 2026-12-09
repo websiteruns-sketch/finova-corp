@@ -26,7 +26,7 @@ const playfair = Playfair_Display({
 });
 
 export const metadata = {
-  title: "Finova Corp — Building Strength Together",
+  title: "North Wind — Building Strength Together",
   description: "Personal, business and corporate banking. Federally insured by NCUA. Over 80 years of service.",
 };
 

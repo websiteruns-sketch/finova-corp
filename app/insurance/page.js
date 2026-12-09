@@ -11,9 +11,9 @@ import {
 } from "@/components/Marketing";
 
 export const metadata = {
-  title: "Insurance — Finova Corp",
+  title: "Insurance — North Wind",
   description:
-    "Home, auto, life and business cover arranged through Finova Corp — one place to hold your policies, one number to call when you need to claim.",
+    "Home, auto, life and business cover arranged through North Wind — one place to hold your policies, one number to call when you need to claim.",
 };
 
 const IMG = {
@@ -30,7 +30,7 @@ export default function InsurancePage() {
         eyebrow="Insurance"
         icon="Umbrella"
         title="Cover that's actually there when you claim."
-        body="Home, auto, life and business insurance arranged through Finova — held alongside your accounts, with one number to call on the day something goes wrong."
+        body="Home, auto, life and business insurance arranged through North Wind — held alongside your accounts, with one number to call on the day something goes wrong."
         bullets={[
           "Compare cover from vetted insurers in one place",
           "Policies and documents sit alongside your accounts",
@@ -86,7 +86,7 @@ export default function InsurancePage() {
         points={[
           ["No re-explaining", "The person you speak to has your file open and knows where the claim stands."],
           ["Emergency support first", "Boarding-up, a courtesy car or temporary accommodation is arranged before the paperwork starts."],
-          ["Paid to your account", "Settlement lands straight in your Finova account, so you can see it the moment it clears."],
+          ["Paid to your account", "Settlement lands straight in your North Wind account, so you can see it the moment it clears."],
         ]}
         image={IMG.claims}
         imageAlt="Support at claim time"
@@ -103,8 +103,8 @@ export default function InsurancePage() {
 
       <Faq
         items={[
-          ["Does Finova underwrite these policies?", "No. We arrange cover with established insurers and handle the relationship for you. The policy itself is issued and underwritten by the insurer named in your documents."],
-          ["Do I have to bank with Finova?", "No, though holding your policies alongside your accounts means renewals, documents and claim payments all sit in one place."],
+          ["Does North Wind underwrite these policies?", "No. We arrange cover with established insurers and handle the relationship for you. The policy itself is issued and underwritten by the insurer named in your documents."],
+          ["Do I have to bank with North Wind?", "No, though holding your policies alongside your accounts means renewals, documents and claim payments all sit in one place."],
           ["Can I insure a farm?", "Yes. Farm buildings, machinery, livestock and liability cover are all available — speak to us alongside any agricultural lending."],
           ["How do I make a claim?", "Call the 24/7 claims line or start it in-app. You're assigned a named handler who stays with the claim through to settlement."],
           ["What happens at renewal?", "We re-check the market before your renewal date and tell you if a better option exists. You're never rolled onto a worse price by default."],

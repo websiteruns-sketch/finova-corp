@@ -1,4 +1,4 @@
-# Finova Financials
+# North Wind Financials
 
 A mobile-first online banking platform built with **Next.js 14 (App Router)** +
 **Tailwind CSS**, backed by **Supabase** (Postgres, Auth, Storage, Realtime).

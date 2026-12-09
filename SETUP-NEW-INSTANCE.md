@@ -1,6 +1,6 @@
 # Standing up this instance
 
-This is a second, independent copy of the Finova Bank app. Same code, same
+This is a second, independent copy of the North Wind Bank app. Same code, same
 brand — its own database, its own domain, its own members. Nothing here talks
 to the original project.
 

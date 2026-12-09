@@ -11,7 +11,7 @@ import {
 } from "@/components/Marketing";
 
 export const metadata = {
-  title: "Corporate Banking — Finova Corp",
+  title: "Corporate Banking — North Wind",
   description:
     "Treasury management, FX and hedging, structured lending and a dedicated relationship team for mid-market and corporate clients.",
 };

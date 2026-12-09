@@ -12,7 +12,7 @@ import {
 } from "@/components/Marketing";
 
 export const metadata = {
-  title: "Business Loans — Finova Corp",
+  title: "Business Loans — North Wind",
   description:
     "Working capital lines, equipment finance and commercial property lending from $10,000 to $5M, underwritten by people who read the accounts.",
 };

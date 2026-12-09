@@ -1,21 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="112" fill="#0b1b3b"/>
-  <!-- A bold serifed "N" with a gold accent stripe through the diagonal —
-       the Norvian monogram, simplified for favicon sizes. -->
-  <g>
-    <!-- Serifed N drawn as a single filled path (left post, diagonal, right post). -->
-    <path
-      fill="#f4e3b2"
-      d="M118 120 h78 l140 220 v-220 h58 v272 h-78 l-140 -220 v220 h-58 z
-         M104 120 h100 v18 h-100 z
-         M104 374 h100 v18 h-100 z
-         M308 120 h100 v18 h-100 z
-         M308 374 h100 v18 h-100 z"
-    />
-    <!-- Gold accent stroke running down the diagonal -->
-    <path
-      fill="#c9a24a"
-      d="M186 148 L326 368 L306 376 L166 156 Z"
-    />
-  </g>
+  <rect width="512" height="512" rx="112" fill="#1e2a4a"/>
+  <!-- North Wind monogram — a bold N with a gold diagonal accent and a small
+       north-point above, simplified for favicon sizes. -->
+  <!-- Small gold compass point (north) -->
+  <path fill="#e5bc67" d="M256 56 L288 104 L256 88 L224 104 Z"/>
+  <!-- Bold N letter -->
+  <path
+    fill="none"
+    stroke="#c69b4a"
+    stroke-width="48"
+    stroke-linecap="square"
+    stroke-linejoin="miter"
+    d="M140 400 L140 160 L372 400 L372 160"
+  />
+  <!-- Gold diagonal highlight -->
+  <path
+    fill="#e5bc67"
+    opacity="0.35"
+    d="M140 160 L160 182 L160 378 L140 400 Z"
+  />
 </svg>

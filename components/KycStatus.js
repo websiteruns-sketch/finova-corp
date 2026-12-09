@@ -101,7 +101,7 @@ export function KycLockedNotice({ action = "transfer money" }) {
         <p className="mt-1 text-sm text-muted-foreground">
           {underReview
             ? `You'll be able to ${action} as soon as support finishes reviewing your application.`
-            : `Finish your KYC to ${action} with Finova Corp.`}
+            : `Finish your KYC to ${action} with North Wind.`}
         </p>
       </div>
       {!underReview && (

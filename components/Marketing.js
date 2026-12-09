@@ -120,7 +120,7 @@ function MobileNav({ onClose }) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2.5">
             <Logo showText={false} className="h-10 w-10" />
-            <span className="font-display text-[22px] font-semibold tracking-[-0.02em] text-fg">Finova Corp</span>
+            <span className="font-display text-[22px] font-semibold tracking-[-0.02em] text-fg">North Wind</span>
           </div>
           <button onClick={onClose} aria-label="Close menu" className="grid h-10 w-10 place-items-center rounded-full text-fg-soft hover:bg-surface-muted">
             <Icon.Close className="h-5 w-5" />
@@ -197,11 +197,10 @@ export function MarketingHeader() {
           </div>
         </div>
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3">
-          <Link href="/" aria-label="Finova Corp home" className="group flex items-center gap-2.5">
+          <Link href="/" aria-label="North Wind home" className="group flex items-center gap-2.5">
             <Logo showText={false} className="h-11 w-11" />
-            <span className="leading-none">
-              <span className="block font-display text-[26px] font-semibold tracking-[-0.02em] text-fg">Finova</span>
-              <span className="mt-0.5 block text-[9.5px] font-semibold uppercase tracking-[0.28em] text-brand-700">Corp</span>
+            <span className="block font-display text-[24px] font-semibold leading-none tracking-[-0.02em] text-fg">
+              North Wind
             </span>
           </Link>
           <DesktopNav />
@@ -251,16 +250,15 @@ export function MarketingFooter() {
           <div>
             <Link href="/" className="inline-flex items-center gap-3">
               <Logo showText={false} className="h-12 w-12" />
-              <span className="inline-flex flex-col leading-none">
-                <span className="block font-display text-[30px] font-bold tracking-[-0.02em] text-white">Finova</span>
-                <span className="mt-1 block text-[11px] font-semibold uppercase tracking-[0.28em] text-accent-400">Corp</span>
+              <span className="block font-display text-[28px] font-bold leading-none tracking-[-0.02em] text-white">
+                North Wind
               </span>
             </Link>
             <h3 className="mt-4 text-sm font-semibold text-white">Member Services</h3>
             <ul className="mt-3 space-y-2 text-sm">
               <li><Link href="#" className="transition hover:text-accent-400">Loan Payments</Link></li>
               <li><Link href="#" className="transition hover:text-accent-400">Referral Service</Link></li>
-              <li><Link href="#" className="transition hover:text-accent-400">Finova Security&trade;</Link></li>
+              <li><Link href="#" className="transition hover:text-accent-400">North Wind Security&trade;</Link></li>
               <li><a href="mailto:support@finovacorp.online" className="transition hover:text-accent-400">Email Us</a></li>
             </ul>
           </div>
@@ -296,7 +294,7 @@ export function MarketingFooter() {
             <span className="text-[12px] text-white/50">Federally Insured by NCUA</span>
           </div>
           <p className="mt-6 text-center text-[12px] text-white/40">
-            © {new Date().getFullYear()} Finova Corp. All rights reserved.
+            © {new Date().getFullYear()} North Wind. All rights reserved.
           </p>
         </div>
       </div>

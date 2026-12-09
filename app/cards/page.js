@@ -184,7 +184,7 @@ function VirtualCard({ card, flipped, revealed, onFlip }) {
           <div className="pointer-events-none absolute -right-8 -top-10 h-40 w-40 rounded-full bg-white/10 blur-2xl" />
           <div className="flex items-start justify-between">
             <div>
-              <p className="text-xs text-white/70">Finova Corp</p>
+              <p className="text-xs text-white/70">North Wind</p>
               <p className="text-sm font-semibold">{card.label}</p>
             </div>
             {card.frozen && (

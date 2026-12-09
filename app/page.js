@@ -11,15 +11,15 @@ import { openSupportChat } from "@/components/ChatWidget";
 const RATES = {
   featured: [
     { rate: "3.75%", unit: "APY", name: "High Yield Savings Account", sub: "High Yield Savings Rate" },
-    { rate: "3.65%", unit: "APY", name: "18 Month Certificate", sub: "Finova Standard Certificate Rates" },
-    { rate: "4.00%", unit: "APY", name: "36 Month Certificate", sub: "Finova Standard Certificate Rates" },
+    { rate: "3.65%", unit: "APY", name: "18 Month Certificate", sub: "North Wind Standard Certificate Rates" },
+    { rate: "4.00%", unit: "APY", name: "36 Month Certificate", sub: "North Wind Standard Certificate Rates" },
     { rate: "15.49%", unit: "APR", name: "Cash Rewards Mastercard", sub: "Variable APR", prefix: "AS LOW AS" },
   ],
   savings: [
     { rate: "3.75%", unit: "APY", name: "High Yield Savings Account", sub: "High Yield Savings Rate" },
-    { rate: "3.75%", unit: "APY", name: "24 Month Certificate", sub: "Finova Standard Certificate Rates" },
-    { rate: "4.00%", unit: "APY", name: "36 Month Certificate", sub: "Finova Standard Certificate Rates" },
-    { rate: "4.20%", unit: "APY", name: "60 Month Certificate", sub: "Finova Standard Certificate Rates" },
+    { rate: "3.75%", unit: "APY", name: "24 Month Certificate", sub: "North Wind Standard Certificate Rates" },
+    { rate: "4.00%", unit: "APY", name: "36 Month Certificate", sub: "North Wind Standard Certificate Rates" },
+    { rate: "4.20%", unit: "APY", name: "60 Month Certificate", sub: "North Wind Standard Certificate Rates" },
   ],
   cards: [
     { rate: "15.49%", unit: "APR", name: "Cash Rewards Mastercard", sub: "Variable APR", prefix: "AS LOW AS" },
@@ -61,7 +61,7 @@ const QUICK_LINKS = [
   { icon: Icon.Receive, label: "Loans", href: "/loans/personal" },
   { icon: Icon.Building, label: "Business Banking", href: "/banking/business" },
   { icon: Icon.Bank, label: "Wealth & Retire", href: "/banking/corporate" },
-  { icon: Icon.User, label: "About Finova", href: "#about" },
+  { icon: Icon.User, label: "About North Wind", href: "#about" },
 ];
 
 const ARTICLES = [
@@ -96,10 +96,10 @@ const ARTICLES = [
 ];
 
 const TESTIMONIALS = [
-  { name: "Ralph Morris", quote: "I am impressed with the customer service and speed of payout. Finova has been nothing but reliable." },
+  { name: "Ralph Morris", quote: "I am impressed with the customer service and speed of payout. North Wind has been nothing but reliable." },
   { name: "Ted Moralee", quote: "All one has to do is to look at your investment to see how well it is being looked after. First-class service throughout." },
   { name: "Susan Delacroix", quote: "Our treasury moved over in a week. When I had a question, my relationship manager picked up the phone himself." },
-  { name: "Robert Hammond", quote: "After 30 years with a big bank, switching felt daunting. Finova made it simple — and I actually reach a human when I call." },
+  { name: "Robert Hammond", quote: "After 30 years with a big bank, switching felt daunting. North Wind made it simple — and I actually reach a human when I call." },
 ];
 
 const STATS = [
@@ -136,7 +136,7 @@ const PRODUCTS = [
 const SECURITY = [
   { icon: Icon.Shield, title: "24/7 fraud monitoring", body: "Our team watches every transaction, around the clock, and alerts you the moment something looks off." },
   { icon: Icon.Lock, title: "Biometric sign-in", body: "Face ID and fingerprint unlock, PIN-protected transfers, and encrypted device binding on every session." },
-  { icon: Icon.Check, title: "$0 fraud liability", body: "If fraud ever happens on your Finova account, you pay nothing. We cover it, every time, no questions." },
+  { icon: Icon.Check, title: "$0 fraud liability", body: "If fraud ever happens on your North Wind account, you pay nothing. We cover it, every time, no questions." },
 ];
 
 /* ----------------------------------------------------------------- hooks */
@@ -184,7 +184,7 @@ function Hero() {
 
         <div className="relative mx-auto flex min-h-[520px] max-w-6xl flex-col justify-end px-5 pb-16 md:min-h-[620px] md:pb-20">
           <h1 className="font-display text-[48px] font-bold leading-[1.02] tracking-[-0.02em] text-white sm:text-[64px] md:text-[80px]">
-            Finova Corp
+            North Wind
           </h1>
           <p className="mt-4 max-w-2xl text-[16px] leading-relaxed text-white/85 md:text-[18px]">
             We do banking differently. We believe that people come first, and that everyone
@@ -359,7 +359,7 @@ function PromoFeature() {
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-fg-soft">
             For a limited time, get a $300 bonus when you open any new checking account.
-            No minimum balance required. Start banking with Finova today.
+            No minimum balance required. Start banking with North Wind today.
           </p>
           <p className="mt-3 text-[12px] text-fg-faint">
             *Select &ldquo;Learn More&rdquo; to see important offer details.
@@ -533,18 +533,18 @@ function AboutSection() {
               Building Strength Together
             </h2>
             <p className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/70">
-              Finova Corp is a not-for-profit credit union bank built on the unshakeable promise to
+              North Wind is a not-for-profit credit union bank built on the unshakeable promise to
               serve those who work every day to build a better future for us all. For over 80 years,
               we&apos;ve delivered a breadth of financial services, expert guidance, and innovative tools
               to help strengthen and grow businesses, families, and our local communities. We are your
-              Finova, and we are Building Strength Together.
+              North Wind, and we are Building Strength Together.
             </p>
           </Reveal>
 
           <Reveal delay={120}>
             <div className="grid grid-cols-2 gap-6">
               <div>
-                <h3 className="text-[13px] font-semibold uppercase tracking-widest text-accent-400">About Finova</h3>
+                <h3 className="text-[13px] font-semibold uppercase tracking-widest text-accent-400">About North Wind</h3>
                 <ul className="mt-3 space-y-2 text-[14px]">
                   <li><Link href="#" className="text-white/60 transition hover:text-accent-400">Who we are</Link></li>
                   <li><Link href="#" className="text-white/60 transition hover:text-accent-400">Contact Us</Link></li>
@@ -565,7 +565,7 @@ function AboutSection() {
               <div>
                 <h3 className="text-[13px] font-semibold uppercase tracking-widest text-accent-400">Giving Back</h3>
                 <ul className="mt-3 space-y-2 text-[14px]">
-                  <li><Link href="#" className="text-white/60 transition hover:text-accent-400">Finova Charity</Link></li>
+                  <li><Link href="#" className="text-white/60 transition hover:text-accent-400">North Wind Charity</Link></li>
                 </ul>
               </div>
             </div>
@@ -606,11 +606,11 @@ function Products() {
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-[12px] font-semibold uppercase tracking-widest text-brand-600">What we do</p>
           <h2 className="mt-2 font-display text-[32px] font-bold tracking-[-0.02em] text-fg md:text-[44px]">
-            Three ways to bank with Finova
+            Three ways to bank with North Wind
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-fg-soft">
             Whether you&apos;re starting out, running a business, or planning what&apos;s next — there&apos;s a
-            Finova account built for the way you actually live.
+            North Wind account built for the way you actually live.
           </p>
         </Reveal>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
@@ -649,13 +649,13 @@ function SecuritySection() {
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_1.2fr]">
           <Reveal>
             <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-accent-400">
-              <Icon.Shield className="h-3.5 w-3.5" /> Finova Shield&trade;
+              <Icon.Shield className="h-3.5 w-3.5" /> North Wind Shield&trade;
             </span>
             <h2 className="mt-5 font-display text-[32px] font-bold leading-[1.1] tracking-[-0.02em] md:text-[46px]">
               Your money, watched by people who care.
             </h2>
             <p className="mt-5 max-w-md text-[15px] leading-relaxed text-white/70">
-              Banking at Finova comes with proactive fraud monitoring, biometric sign-in and zero-liability
+              Banking at North Wind comes with proactive fraud monitoring, biometric sign-in and zero-liability
               protection. If anything ever goes wrong, our team is ready — not a script.
             </p>
             <Link
@@ -693,7 +693,7 @@ function AppCta() {
     <section className="bg-brand-50">
       <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:py-20">
         <Reveal>
-          <p className="text-[12px] font-semibold uppercase tracking-widest text-brand-600">Finova Mobile</p>
+          <p className="text-[12px] font-semibold uppercase tracking-widest text-brand-600">North Wind Mobile</p>
           <h2 className="mt-2 font-display text-[32px] font-bold leading-tight tracking-[-0.02em] text-fg md:text-[44px]">
             Your branch, in your pocket.
           </h2>

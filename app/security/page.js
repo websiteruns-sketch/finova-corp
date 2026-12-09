@@ -41,7 +41,7 @@ export default function SecurityPage() {
           <ItemContent>
             <ItemTitle>Withdrawal PIN</ItemTitle>
             <ItemDescription className="text-xs">
-              Your 4-digit transfer PIN is issued by Finova support. Contact your advisor if you need it reset.
+              Your 4-digit transfer PIN is issued by North Wind support. Contact your advisor if you need it reset.
             </ItemDescription>
           </ItemContent>
         </Item>

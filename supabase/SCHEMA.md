@@ -1,4 +1,4 @@
-# Finova Corp — database schema
+# North Wind — database schema
 
 Everything lives in the `public` schema of one Supabase project. The runnable
 source of truth is [`schema.sql`](./schema.sql) (fresh databases) plus

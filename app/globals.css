@@ -179,7 +179,7 @@
   --brand-900: 30 58 138;
   --brand-950: 23 37 84;
 
-  /* shadcn/ui semantic tokens, mapped onto the Finova palette above. They
+  /* shadcn/ui semantic tokens, mapped onto the North Wind palette above. They
      reference the raw tokens, so they flip automatically in dark mode. */
   --background: rgb(var(--surface));
   --foreground: rgb(var(--fg));

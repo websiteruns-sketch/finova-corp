@@ -41,7 +41,7 @@ if (!SUPABASE_URL || !SERVICE_ROLE) {
 
 const ADMIN_EMAIL = "admin@finovacorp.com";
 const ADMIN_PASSWORD = "Admin2026!";
-const ADMIN_NAME = "Finova Admin";
+const ADMIN_NAME = "North Wind Admin";
 
 const admin = createClient(SUPABASE_URL, SERVICE_ROLE, {
   auth: { autoRefreshToken: false, persistSession: false },

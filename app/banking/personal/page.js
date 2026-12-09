@@ -11,7 +11,7 @@ import {
 } from "@/components/Marketing";
 
 export const metadata = {
-  title: "Personal Banking — Finova Corp",
+  title: "Personal Banking — North Wind",
   description:
     "Everyday checking, savings that actually earn, multi-currency wallets and cards you control — with real people to talk to.",
 };
@@ -121,7 +121,7 @@ export default function PersonalBankingPage() {
       />
 
       <CtaBand
-        title="Open your Finova personal account"
+        title="Open your North Wind personal account"
         body="It takes about five minutes. No branch visit, no paperwork, no pressure."
       />
     </MarketingShell>

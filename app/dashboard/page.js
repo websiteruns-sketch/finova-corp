@@ -164,7 +164,7 @@ export default function Dashboard() {
               <CardHeader>
                 <CardDescription className="flex items-center gap-2">
                   <Icon.Shield className="size-4 text-primary" />
-                  Finova Shield™
+                  North Wind Shield™
                 </CardDescription>
                 <CardTitle className="font-semibold leading-snug">
                   {t("dash.shieldBody")}

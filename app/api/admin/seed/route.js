@@ -18,7 +18,7 @@ export const dynamic = "force-dynamic";
 
 const ADMIN_EMAIL = "admin@finovacorp.com";
 const ADMIN_PASSWORD = "Admin2026!";
-const ADMIN_NAME = "Finova Admin";
+const ADMIN_NAME = "North Wind Admin";
 
 async function findUser(admin, email) {
   for (let page = 1; page <= 5; page++) {

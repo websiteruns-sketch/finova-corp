@@ -430,7 +430,7 @@ export async function POST(req) {
         await admin.from("guest_messages").insert({
           thread_id: threadId,
           sender: "admin",
-          author: "Finova Support",
+          author: "North Wind Support",
           body: t,
           attachments,
           read: false,
@@ -537,8 +537,8 @@ export async function POST(req) {
         await admin.from("messages").insert({
           user_id: uid,
           sender: "admin",
-          author: "Finova Support",
-          body: `Welcome to Finova Corp, ${name}. Your account is ready.`,
+          author: "North Wind Support",
+          body: `Welcome to North Wind, ${name}. Your account is ready.`,
           read: false,
         });
         return NextResponse.json({ ok: true, userId: uid });
@@ -903,11 +903,11 @@ export async function POST(req) {
         await admin.from("messages").insert({
           user_id: payload.userId,
           sender: "admin",
-          author: "Finova Support",
+          author: "North Wind Support",
           body: "Good news — your application has been approved! You now have full access to your account.",
           read: false,
         });
-        await notify(admin, payload.userId, "info", "Application approved", "Welcome to Finova Corp — your account is now active.");
+        await notify(admin, payload.userId, "info", "Application approved", "Welcome to North Wind — your account is now active.");
         await logActivity(admin, payload.userId, { kind: "profile", title: "Account approved by support", status: "success" });
         return NextResponse.json({ ok: true });
       }
@@ -926,7 +926,7 @@ export async function POST(req) {
         await admin.from("messages").insert({
           user_id: payload.userId,
           sender: "admin",
-          author: "Finova Support",
+          author: "North Wind Support",
           body: `We've reviewed your application and need a few changes before we can approve it:\n\n${note}\n\nSign in to update your application.`,
           read: false,
         });
@@ -1018,7 +1018,7 @@ export async function POST(req) {
         await admin.from("messages").insert({
           user_id: userId,
           sender: "admin",
-          author: "Finova Support",
+          author: "North Wind Support",
           body: t,
           attachments,
           read: false,

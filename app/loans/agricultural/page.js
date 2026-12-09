@@ -12,7 +12,7 @@ import {
 } from "@/components/Marketing";
 
 export const metadata = {
-  title: "Agricultural Loans — Finova Corp",
+  title: "Agricultural Loans — North Wind",
   description:
     "Operating lines, machinery finance and farmland lending repaid around harvest — from a bank that has financed family farms since 1989.",
 };

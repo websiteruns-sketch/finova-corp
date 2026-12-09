@@ -60,7 +60,7 @@ Project → Settings → **Environment Variables** (Production + Preview):
 | `ADMIN_EMAILS` | comma-separated admin emails |
 | `NEXT_PUBLIC_ADMIN_EMAILS` | same list (used only to show the admin UI) |
 | `RESEND_API_KEY` | Resend API key, **required for sign-up** (verification emails) |
-| `EMAIL_FROM` | e.g. `Finova Corp <support@your-domain.com>` on a Resend-verified domain |
+| `EMAIL_FROM` | e.g. `North Wind <support@your-domain.com>` on a Resend-verified domain |
 | `NEXT_PUBLIC_SITE_URL` | public site address used in email links, e.g. `https://your-domain.com` |
 
 ## 4. Admin access

@@ -98,8 +98,8 @@ export async function POST() {
   await admin.from("messages").insert({
     user_id: user.id,
     sender: "admin",
-    author: "Finova Support",
-    body: `Welcome to Finova, ${name}. Your login is ready — the next step is your account application and identity check. If anything is unclear, message us here.`,
+    author: "North Wind Support",
+    body: `Welcome to North Wind, ${name}. Your login is ready — the next step is your account application and identity check. If anything is unclear, message us here.`,
     read: false,
   });
   await admin.from("notifications").insert({

@@ -86,7 +86,7 @@ for (const id of ids) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       chat_id: id,
-      text: "✅ Finova Corp alerts are wired up. New support messages will land here.",
+      text: "✅ North Wind alerts are wired up. New support messages will land here.",
     }),
   });
   if (r.ok) {

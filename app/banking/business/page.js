@@ -11,7 +11,7 @@ import {
 } from "@/components/Marketing";
 
 export const metadata = {
-  title: "Business Banking — Finova Corp",
+  title: "Business Banking — North Wind",
   description:
     "Business accounts with invoicing, payroll runs, multi-user access and multi-currency settlement — built for owner-run companies.",
 };

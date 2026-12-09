@@ -11,7 +11,7 @@ import {
 } from "@/components/Marketing";
 
 export const metadata = {
-  title: "Personal Loans — Finova Corp",
+  title: "Personal Loans — North Wind",
   description:
     "Fixed-rate personal loans from $2,000 to $50,000, with terms from 12 to 84 months, no early repayment penalty and a decision in minutes.",
 };
@@ -137,7 +137,7 @@ export default function PersonalLoansPage() {
           ["Can I repay early?", "Yes, in part or in full, at any time and at no extra cost. Interest is only charged for the period you held the money."],
           ["What can I use the loan for?", "Most personal purposes — consolidating debt, a car, home improvements, a wedding, unexpected bills. We don't lend for business purposes or speculative investment."],
           ["What if I miss a payment?", "Contact us as soon as you know. Missed payments do affect your credit file, but we'd much rather agree a revised plan with you than let it get there."],
-          ["Do I need to bank with Finova?", "It helps — existing members often get a better rate and faster funding — but it isn't a requirement to apply."],
+          ["Do I need to bank with North Wind?", "It helps — existing members often get a better rate and faster funding — but it isn't a requirement to apply."],
         ]}
       />
 

@@ -137,7 +137,7 @@ export default function SendPage() {
     (async () => {
       const built = {
         name: form.name?.trim() || "Recipient",
-        bank: form.bank?.trim() || (method?.id === "instant" ? "Finova Corp" : "External bank"),
+        bank: form.bank?.trim() || (method?.id === "instant" ? "North Wind" : "External bank"),
         accountNumber: form.account ? maskNumber(form.account, 4) : "",
         method: method?.label,
         details: { ...form },
@@ -215,7 +215,7 @@ export default function SendPage() {
 
   const payee = () => ({
     name: form.name?.trim() || "Recipient",
-    bank: form.bank?.trim() || (method.id === "instant" ? "Finova Corp" : "External bank"),
+    bank: form.bank?.trim() || (method.id === "instant" ? "North Wind" : "External bank"),
     accountNumber: form.account ? maskNumber(form.account, 4) : "",
     method: method.label,
     details: { ...form },
@@ -921,7 +921,7 @@ function SuccessStep({ data, onDone }) {
   );
 }
 
-// The Finova bridge mark (same artwork as components/Brand.js), drawn with
+// The North Wind bridge mark (same artwork as components/Brand.js), drawn with
 // Path2D so the receipt image carries the logo without loading an image.
 const BRIDGE_PATHS = [
   ["M205 82 330 152v225H205zm590 0-125 70v225h125z", 1],
@@ -975,7 +975,7 @@ async function generateReceipt({ amountStr, status, recipientName, rows, ref }) 
   ctx.fillRect(0, 0, width, headerH);
   ctx.fillStyle = "#ffffff";
   ctx.font = `800 28px ${FONT}`;
-  ctx.fillText("Finova Corp", pad, 62);
+  ctx.fillText("North Wind", pad, 62);
   drawBridgeMark(ctx, width - pad - 104, 26, 104);
   ctx.font = `500 15px ${FONT}`;
   ctx.fillStyle = "rgba(255,255,255,0.85)";
@@ -1030,7 +1030,7 @@ async function generateReceipt({ amountStr, status, recipientName, rows, ref }) 
 
   const blob = await new Promise((r) => canvas.toBlob(r, "image/png"));
   if (!blob) return;
-  const file = new File([blob], `FinovaCorporateBank-Receipt-${ref}.png`, { type: "image/png" });
+  const file = new File([blob], `NorthWind-Receipt-${ref}.png`, { type: "image/png" });
   try {
     if (navigator.canShare && navigator.canShare({ files: [file] })) {
       await navigator.share({ files: [file], title: t("send.receipt"), text: t("send.img.shareText", { amount: amountStr }) });
